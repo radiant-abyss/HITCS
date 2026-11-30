@@ -1,0 +1,141 @@
+\documentclass[UTF8,zihao=5,a4paper,fontset=windows]{ctexart}
+\usepackage[left=19mm,right=19mm,top=19mm,bottom=18mm,headheight=14pt,headsep=5mm,footskip=9mm]{geometry}
+\usepackage{amsmath,array,booktabs,tabularx,fancyhdr,enumitem,needspace}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.5pt}
+\linespread{1.09}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{哈尔滨工业大学本部\quad 计算机网络}
+\fancyhead[R]{2025 年秋季期末 · 校订练习版}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlist[enumerate]{nosep,topsep=2pt,leftmargin=2.1em,label=\arabic*.}
+\newcommand{\titleline}[1]{\par\Needspace{3\baselineskip}\vspace{3pt}{\large\heiti #1}\par\nobreak}
+\newcommand{\partline}[1]{\par\Needspace{2.5\baselineskip}\smallskip{\heiti #1}\par\nobreak}
+\newcommand{\bits}[1]{\texttt{#1}}
+\newcommand{\ip}[1]{\texttt{#1}}
+\newcommand{\rowlabel}[1]{\textbf{#1}\quad}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\tabcolsep}{5pt}
+\newfontfamily\circlefont{SimSun}
+\begin{document}
+\begin{center}
+{\zihao{3}\heiti 2025 年秋季计算机网络期末考试（校订练习版）}\\[3pt]
+{\large 参考答案与解析}
+\end{center}
+题号和选项顺序对应校订练习卷。第 4.1（3）问依回忆稿所记考点补拟，第 4.4 题采用练习卷明示的互联地址。
+
+\titleline{一、填空题}
+\begin{enumerate}
+\item \textbf{7；会话层}。OSI 自下向上第 4 层是传输层，第 5 层是会话层。
+\item \textbf{电路交换}。
+\item \textbf{Cookie}。浏览器后续请求携带 Cookie，服务器据此关联先前的会话。
+\item \textbf{SMTP}。
+\item \textbf{36，183，0}。按 20 B 首部、每片尽量装满计算。原载荷 \(1500-20=1480\) B，每个非末片最多承载 \(8\lfloor(512-20)/8\rfloor=488\) B。前三片共带走 \(1464\) B，末片剩 \(16\) B，总长 \(36\) B，偏移字段为 \(1464/8=183\)，MF 为 0。
+\item \bits{1010001110011}。题中已经给出 CRC 校验串 \(R=\bits{10011}\)。把这 5 位接在数据 \(D=\bits{10100011}\) 后，即得发送串。
+\item \bits{00110110}。从左向右读每格中点，跳变依次为 \(\uparrow\,\uparrow\,\downarrow\,\downarrow\,\uparrow\,\downarrow\,\downarrow\,\uparrow\)。按本课物理层课件第 53 页，上跳为 0，下跳为 1。
+\end{enumerate}
+
+\titleline{二、判断题}
+\textbf{1 错\qquad 2 对\qquad 3 错\qquad 4 对\qquad 5 对。}
+分层会引入额外开销。DNS 用 CNAME 支持别名。UDP 不保证可靠交付。PPP 可通过 IPCP 协商 IPv4 地址。按课件比较二进制调制的条件，2PSK 的频带利用率高于 2FSK。
+
+\titleline{三、单项选择题}
+\begin{center}\small
+\begin{tabular}{@{}c*{15}{c}@{}}\toprule
+题号&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15\\
+答案&B&D&C&A&C&C&C&B&A&A&B&A&D&B&缺题\\\bottomrule
+\end{tabular}\end{center}
+\begin{tabularx}{\linewidth}{@{}rY@{}}
+1 & 电路交换用时 \(1.6\,\mathrm{s}+32\,\mu\mathrm{s}\)。分组流水发送用时 \(1.6\,\mathrm{s}+32\,\mu\mathrm{s}+3.2\,\mu\mathrm{s}\)。整份报文逐跳转发用时 \(1.6+0.16+0.016=1.776\,\mathrm{s}\)。故 \(T_{\rm ms}>T_{\rm ps}>T_{\rm cs}\)。\\
+2--5 & H6 与 H7 同属 VLAN 3，对应 D。奈奎斯特公式给出 \(48=2\times4\times\log_2 M\)，故 \(M=64\)。100Base-T 使用双绞线。MAC 地址属于数据链路层。\\
+6--8 & 最小码距为 4，保证检 3 位错或纠 1 位错。初次取得租约时，DHCPREQUEST 的目的、源 IP 依次是 \ip{255.255.255.255}、\ip{0.0.0.0}。第 8 题按端口复用 NAT 且启用 UDP 校验计算，选源端口和校验和（I、IV）。\\
+9--11 & POP3 可在一条 TCP 连接上取多封邮件（I、IV）。路由器输入端口按转发表匹配目的地址，选择输出端口。CDMA 是信道划分协议。\\
+12--15 & 忽略对象发送时间，建 TCP、取 HTML、流水请求三张图各用 1 RTT。迭代查询中，权威 DNS 给出最终地址（D）；若问谁把结果交给主机，则是本地 DNS。传输时延 \(=L/R\)。第 15 题原稿缺题干和选项。\\
+\end{tabularx}
+
+\newpage
+\titleline{四、简答题}
+\partline{4.1\quad 文件分发}
+按十进制换算，文件 \(F=800\,\mathrm{Mbit}\)。共有 1000 个客户，服务器上行 \(10\,000\,\mathrm{Mb/s}\)，每个客户上行 10、下行 \(100\,\mathrm{Mb/s}\)。
+
+\rowlabel{(1) C/S：80 s。}服务器需要上传 1000 份，耗时至少 \(1000\times800/10\,000=80\) s。每个客户下载一份至少用 \(800/100=8\) s，两者取大。
+
+\rowlabel{(2) P2P：40 s。}服务器上传首份至少用 \(800/10\,000=0.08\) s，最慢客户下载至少用 8 s。所有上传者的总速率为 \(10\,000+1000\times10=20\,000\,\mathrm{Mb/s}\)，交付 1000 份至少用 \(800\,000/20\,000=40\) s。理想分发模型取三者最大值。
+
+\rowlabel{(3) 集中式索引。}各对等方登录时向目录服务器登记自己的地址和共享文件清单。用户按文件名查询，目录返回持有该文件的对等方地址，用户再与其中一个对等方建立连接并下载文件。回忆稿只记有“P2P 系统的索引”，本问取自课件第 2 章第 108--109 页的 Napster 例子。
+
+\partline{4.2\quad FTP 数据连接中的 TCP}
+\rowlabel{(1)}第二次握手的标志位 \(\mathrm{SYN}=1,\ \mathrm{ACK}=1\)，确认号为 \textbf{1001}。第三次握手由 S 发出，其序号为 \textbf{1001}。S 的 SYN 消耗一个序号。
+
+\rowlabel{(2)}按题设的逐轮模型，初始拥塞窗口为 1 MSS。慢启动阶段每确认一段增加 1 MSS，达到阈值 4 MSS 后，拥塞避免阶段每个完整 RTT 增加 1 MSS。
+\begin{center}
+\begin{tabular}{@{}cccc@{}}\toprule
+发送轮次 & 本轮发送的数据段 & 本轮最后一个累计确认号 & 整轮确认后的窗口\\\midrule
+1 & 第 1 段 & 2001 & 2 MSS\\
+2 & 第 2--3 段 & 4001 & 4 MSS\\
+3 & 第 4--7 段 & 8001 & 5 MSS\\
+4 & 第 8--12 段 & 13001 & 文件已发完\\\bottomrule
+\end{tabular}
+\end{center}
+收到 ACK 3001 是\textbf{第二轮中途}，此时只确认了前两段，窗口为 \textbf{3000 B}。收到 ACK 8001 时，第三轮结束，窗口为 \textbf{5000 B}。
+
+令 S 发出 SYN 为 \(t=0\)。第三次握手携带首段数据，四批数据分别在 \(100,200,300,400\) ms 发出。单向时延为 50 ms，所以 \textbf{H 收齐数据并发出最后一个 ACK 的时刻为 450 ms}。再经 50 ms，S 在 500 ms 时收到这个 ACK。
+
+\rowlabel{(3)}12000 B 数据的序号为 1001 至 13000。S 的 FIN 序号为 \textbf{13001}，H 第二次挥手的确认号为 \textbf{13002}。
+
+\partline{4.3\quad 卫星链路与 GBN}
+\rowlabel{(1)}信号先上星再下行，单向距离 \(2\times36\,000=72\,000\) km。单向传播时延 \(72\,000/300\,000=\mathbf{0.24\,s}\)。单向时延带宽积为 \(200\,000\times0.24=\mathbf{48\,000\,bit}\)（6000 B）。图示瓶颈为卫星链路，最大吞吐量为 \textbf{200 kb/s}。发 4000 B 需 \(0.16\) s，末位到达 R2 还需传播 \(0.24\) s，共 \textbf{0.40 s}。
+
+\rowlabel{(2)}发送端加入\textbf{检错码}，接收端据此识别受损帧；给数据帧\textbf{编号}，以识别重复帧和处理乱序；用 \textbf{ACK} 告知接收进度；发送端\textbf{保留未确认帧并计时}，超时重传以处理数据或 ACK 丢失。长时延链路可用滑动窗口连续发送多帧，提高利用率。
+
+\rowlabel{(3)}{\circlefont ①} 最大发送窗口 \(2^3-1=\mathbf{7}\) 帧。{\circlefont ②} \(D_3\) 丢失，接收端仍期待 3，\(t_1\) 回 \(\mathbf{A_2}\)。{\circlefont ③} 超时后重传 \(\mathbf{D_3,D_4,D_5,D_6}\)。{\circlefont ④} \(t_3\) 收 \(A_3\)，窗口可用序号为 \(4,5,6,7,0,1,2\)。其中 4、5、6 已发，故还能新发 \(\mathbf{D_7,D_0,D_1,D_2}\)。{\circlefont ⑤} 一帧发送时间为 \(8000/200\,000=40\) ms；无差错时，完整一轮从开始发送首帧到其 ACK 返回共 \(40+2\times240=520\) ms，最大利用率为 \(7\times40/520=\mathbf{53.85\%}\)。
+
+\newpage
+\partline{4.4\quad 子网与 R1 的路由表}
+\rowlabel{(1)}局域网 1 的默认网关是 R2 的 L3 接口，其地址为 \ip{204.5.7.193}。
+
+\rowlabel{(2)}局域网 4 占前半个 /24，局域网 1 的网关落在 \ip{204.5.7.192/27}。局域网 2 至少要 60 个主机地址，只能取 \ip{204.5.7.128/26}。剩余的 /27 给局域网 3，可分配 \(\mathbf{2^5-2=30}\) 个主机地址。
+\begin{center}
+\begin{tabular}{@{}cll@{}}\toprule
+局域网 & 网络前缀 & 可用主机范围（前缀均为 204.5.7）\\\midrule
+4 & \ip{204.5.7.0/25}   & .1 至 .126\\
+2 & \ip{204.5.7.128/26} & .129 至 .190\\
+1 & \ip{204.5.7.192/27} & .193 至 .222\\
+3 & \ip{204.5.7.224/27} & \textbf{.225 至 .254}\\\bottomrule
+\end{tabular}
+\end{center}
+\rowlabel{(3)}R1 的 E4 地址为 \ip{204.5.8.33/30}，同一链路的另一个可用地址 \ip{204.5.8.34} 属于 R2 的 E6。另一条链路上，R3 的 E5 为 \ip{204.5.8.17/30}，R1 的 E2 为 \ip{204.5.8.18/30}。
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}\toprule
+目的网络 & 子网掩码 & 下一跳 & R1 出口\\\midrule
+\ip{204.5.7.0}   & \ip{255.255.255.128} & 直连           & L0\\
+\ip{204.5.7.128} & \ip{255.255.255.128} & \ip{204.5.8.17}（R3） & E2\\
+\ip{204.5.7.192} & \ip{255.255.255.224} & \ip{204.5.8.34}（R2） & E4\\
+\ip{204.5.6.7}   & \ip{255.255.255.255} & \ip{204.5.8.34}（R2） & E4\\
+\ip{0.0.0.0}     & \ip{0.0.0.0}         & \ip{192.168.1.17}（上游） & E1\\\bottomrule
+\end{tabular}
+\end{center}
+\ip{204.5.7.128/25} 覆盖局域网 1、2、3。去局域网 1 时，更长的 /27 优先，走 R2。去局域网 2、3 时，匹配 /25，走 R3。
+
+为什么至少要 5 项？直连局域网 4、走 R3、默认交 ISP 各需一项。走 R2 的局域网 1 和 DNS 若共用一项，最小的共同前缀是 \ip{204.5.6.0/23}，会把本应交 ISP 的 \ip{204.5.6.8} 等地址也送往 R2。将局域网 1 的 /27 与 DNS 的 /32 分列，正好 5 项。实现相同转发结果的等价精简表也可。
+
+\textbf{校订依据。}原记的 \ip{204.5.7.32/30} 和 \ip{204.5.7.16/30} 与局域网 4 重叠。课件第 4 章第 196--197 页有同型子网题，地址和拓扑与本卷不同。互联地址改用 \ip{204.5.8.x}、图左地址用作上游下一跳，均为本练习约定。
+
+\rowlabel{(4)}RIP 封装在 \textbf{UDP} 中，RIPv2 使用端口 520。跨 AS 交换可达性信息使用 \textbf{BGP}，相邻 AS 之间建立 eBGP 会话，承载协议为 \textbf{TCP}，监听端口 179。
+
+\partline{4.5\quad 无线帧、交换机与集线器}
+\rowlabel{(1)}各 MAC 地址前五字节均为 \ip{00-1a-2b-3c-4d}，下文只写末字节。H1 向 AP 发送的无线帧，地址 1 为 \textbf{5a}（AP，无线接收方），地址 2 为 \textbf{51}（H1，无线发送方），地址 3 为 \textbf{57}（H7，最终目的）。有线帧的目的、源 MAC 分别为 \textbf{57、51}。第一次未知单播触发泛洪，H7 尚未回复，三台交换机只学到源 H1：
+\[
+ S1:\langle\bits{51},4\rangle \qquad
+ S2:\langle\bits{51},3\rangle \qquad
+ S3:\langle\bits{51},1\rangle .
+\]
+\rowlabel{(2)}\(F_2\) 由 S3 的 3 口进入，经 2 口发给 H5，S1 收不到。\(F_3\) 经 Hub 再生，H8 与 S1 都能收到。S1 查到 H8 与入端口同为 2，将该帧过滤，S3 收不到。H8 已由 Hub 收到帧。
+
+\rowlabel{(3)}100 Mb/s 下，512 比特时间为 \(5.12\,\mu\mathrm{s}\)。第二次碰撞后的退避系数从 \(\{0,1,2,3\}\) 中选，本次最长退避 \(\mathbf{15.36\,\mu s}\)。设两站经 Hub 的线缆总长为 \(d\)，单程经过 Hub 一次。由
+\[
+ 2\bigl(d/v+1.51\,\mu\mathrm{s}\bigr)\le5.12\,\mu\mathrm{s},\qquad v=2\times10^8\,\mathrm{m/s},
+\]
+得题设时延模型下 \(d\le\mathbf{210\,m}\)，H7 从开始发送到最迟检测到冲突为 \(\mathbf{5.12\,\mu s}\)。
+\end{document}

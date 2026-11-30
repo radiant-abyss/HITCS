@@ -1,0 +1,396 @@
+\documentclass[zihao=-4,a4paper,fontset=windows]{ctexart}
+% ---------- 版心：左侧留出密封线位置 ----------
+\usepackage[a4paper,left=4.85cm,right=0.95cm,top=2.3cm,bottom=2.4cm,headsep=0.4cm,footskip=0.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+% ---------- 字体：Times New Roman + 宋体/黑体，与 HIT 试卷一致 ----------
+\setmainfont{Times New Roman}
+\usepackage{newtxmath}
+\usepackage{bm}
+\setCJKmainfont[AutoFakeBold=2.5]{SimSun}
+\setCJKsansfont{SimHei}
+\newCJKfontfamily\stliti{STLiti}
+\newfontfamily\numbermarkfont{SimSun}
+\linespread{1.08}\selectfont
+
+\usepackage{enumitem}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\graphicspath{{2025计网期末插图/}}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.symbols,shapes.geometric}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+% ---------- 页眉页脚 ----------
+\newcommand{\coursename}{计算机网络}
+\newcommand{\pagefoot}{\zihao{5}\textbf{第\thepage 页（共\pageref{LastPage}页）}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\zihao{-5}\coursename\quad 2025 年秋季校订练习版}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.6pt}
+\fancyfoot[R]{\pagefoot}
+\fancyfootoffset[L]{2.35cm}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.6pt}\fancyfoot[R]{\pagefoot}\fancyfootoffset[L]{2.35cm}}
+
+% ---------- 常用命令 ----------
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate,1]{leftmargin=2.2em}
+% 选择题选项：\opts 两列排布（短选项），\optss 每项一行（长选项）
+\newcommand{\opts}[4]{\par\nopagebreak\noindent\hspace*{1.5em}%
+  \begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}A. #1 & B. #2\\ C. #3 & D. #4\end{tabular}\par}
+\newcommand{\optss}[4]{\par\nopagebreak\noindent\hspace*{1.5em}%
+  \begin{tabular}{@{}p{0.92\linewidth}@{}}A. #1\\ B. #2\\ C. #3\\ D. #4\end{tabular}\par}
+\newcommand{\blank}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\judge}{（\hspace{1.5em}）}
+\newcommand{\circlednum}[1]{{\numbermarkfont\char\numexpr"245F+#1\relax}}
+\newcommand{\pts}[1]{（#1分）}
+\newcommand{\sect}[1]{\par\needspace{5\baselineskip}\medskip\noindent{\zihao{4}\heiti #1}\par\smallskip}
+\newcommand{\ans}[1]{\textcolor{blue!60!black}{#1}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\pending}[1]{{\zihao{5}［#1］}}
+\newcommand{\recallnote}[1]{\par\nopagebreak\noindent\pending{#1}\par}
+\newcommand{\problem}[1]{\par\addvspace{\medskipamount}\needspace{4\baselineskip}\noindent\textbf{#1}\par\nopagebreak}
+
+% 题图取自回忆版原件，按题序直接排入正文。
+\newcommand{\examfigure}[2]{%
+  \par\nopagebreak\smallskip
+  {\centering\noindent
+   \includegraphics[width=#2,height=0.36\textheight,keepaspectratio]{#1.png}\par}%
+  \smallskip}
+
+\newcommand{\manchesterfigure}[1]{%
+  \par\nopagebreak\smallskip
+  {\centering\noindent\resizebox{#1}{!}{%
+% 按原题波形图重绘，以相邻虚线的间距为一个单位。
+\begin{tikzpicture}[x=1.55cm,y=1.55cm]
+  \path[use as bounding box] (-0.28,-0.33) rectangle (8.16,1.41);
+  \foreach \t in {0,...,8}
+    \draw[line width=0.52pt,dash pattern=on 5pt off 5pt]
+      (\t,-0.25) -- (\t,1.25);
+  \draw[line width=0.7pt]
+    (-0.25,0) -- (0.5,0) -- (0.5,1) -- (1,1) -- (1,0)
+    -- (1.5,0) -- (1.5,1) -- (2.5,1) -- (2.5,0) -- (3,0) -- (3,1)
+    -- (3.5,1) -- (3.5,0) -- (4.5,0) -- (4.5,1) -- (5.5,1) -- (5.5,0)
+    -- (6,0) -- (6,1) -- (6.5,1) -- (6.5,0) -- (7.5,0) -- (7.5,1) -- (8,1);
+\end{tikzpicture}
+   }\par}%
+  \smallskip}
+
+\begin{document}
+
+\thispagestyle{firstpage}
+% ===== 卷头：仿哈工大试卷，按页面绝对坐标定位（单位 cm，原点为页面左上角，y 向下） =====
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1cm,y=-1cm,shift={(current page.north west)}]
+  % 主管领导审核签字栏
+  \draw[line width=0.6pt] (3.6,1.6) rectangle (4.8,8.3);
+  \draw[line width=0.6pt] (3.6,4.2) -- (4.8,4.2);
+  \node[align=center,font=\zihao{-4}\songti,inner sep=0pt] at (4.2,2.9)
+    {主管\\[-2pt]领导\\[-2pt]审核\\[-2pt]签字};
+  % 标题
+  \node[font=\zihao{-2}\heiti] at (11.6,1.95) {哈尔滨工业大学 2025 年秋季学期};
+  \node[font=\zihao{2}\heiti] at (12.6,3.35) {\coursename\hspace{0.45em}期末试题（校订练习版）};
+  % 题号 / 得分 / 阅卷人（3 行，10 列）
+  \def\xs{5.2,6.55,8.09,9.63,11.17,12.71,14.25,15.79,17.33,18.87,20.05}
+  \foreach \y in {4.90,5.98,7.06,8.14} \draw[line width=0.5pt] (5.2,\y) -- (20.05,\y);
+  \foreach \x in \xs \draw[line width=0.5pt] (\x,4.90) -- (\x,8.14);
+  \foreach \t/\xa/\xb in {题号/5.2/6.55,一/6.55/8.09,二/8.09/9.63,三/9.63/11.17,
+      四.1/11.17/12.71,四.2/12.71/14.25,四.3/14.25/15.79,
+      四.4/15.79/17.33,四.5/17.33/18.87,总分/18.87/20.05}
+    \node[font=\zihao{-4}\heiti] at ({(\xa+\xb)/2},5.44) {\t};
+  \node[font=\zihao{-4}\heiti] at (5.875,6.52) {得分};
+  \node[font=\zihao{-4}\heiti] at (5.875,7.60) {阅卷人};
+  % 片纸鉴心 诚信不败
+  \node[font=\fontsize{26pt}{30pt}\selectfont\stliti] at (11.6,9.05) {片纸鉴心\hspace{0.6em}诚信不败};
+  \draw[line width=0.6pt] (2.5,9.75) -- (3.3,9.75);
+  \draw[line width=0.6pt] (4.6,9.75) -- (20.05,9.75);
+  % 密封线（内侧，带“密”“封”）
+  \draw[densely dotted,line width=1pt] (4.5,9.2) -- (4.5,27.0);
+  \foreach \y/\t in {15.6/密,21.3/封}
+    \node[fill=white,inner sep=1.5pt,font=\zihao{-4}\songti] at (4.32,\y) {\t};
+  % 学生信息（外侧，竖排）
+  \draw[densely dotted,line width=1pt] (3.95,9.2) -- (3.95,27.0);
+  \foreach \yb/\t/\len in {13.9/授课教师/2.8,17.9/姓名/3.0,22.0/学号/3.1,26.6/院系/3.4}
+    \node[rotate=90,anchor=west,fill=white,inner xsep=2pt,font=\zihao{-4}\heiti] at (3.1,\yb)
+      {\t\rule[-1.5pt]{\len cm}{0.5pt}};
+\end{tikzpicture}%
+\vspace*{6.85cm}
+
+\sect{一、填空题（共 7 题，10 分）}
+\noindent{\zihao{-5}据回忆稿整理。计算约定已写入题干，依课件补拟的小问另有标记。}\par
+\begin{enumerate}[label=\arabic*.]
+\item OSI 参考模型共有（\blank[0.8cm]）层，与传输层紧邻的上一层是（\blank[1.8cm]）。
+\item 数据报网络是典型的分组交换网络，传统的电话网络是典型的（\blank[2.3cm]）网络。
+\item 浏览器回送会话标识时，通常使用的 HTTP 请求首部字段是（\blank[2.3cm]）。
+\item 在邮件服务器间传递邮件的应用层协议是（\blank[2.0cm]）。
+\item 一个总长 \(1500\,\mathrm{B}\) 的 IPv4 数据报（首部 20 B）经 MTU 为 \(512\,\mathrm{B}\) 的链路转发。各非末片尽量装满，则末片总长度字段的值是（\blank[1.2cm]），片偏移量字段的值是（\blank[1.2cm]），标志位 MF 的值是（\blank[1.2cm]）。
+\item 已知数据串 \(D=\mathtt{10100011}\)，已算出的 CRC 校验串 \(R=\mathtt{10011}\)，则发送串 \(\langle D,R\rangle=\)（\blank[3.9cm]）。
+\item 图中曼彻斯特码中点上跳为 0、下跳为 1，比特串为（\blank[3.3cm]）。
+\manchesterfigure{0.92\linewidth}
+\end{enumerate}
+
+\sect{二、判断题（共 5 题，5 分）}
+\begin{enumerate}[label=\arabic*.]
+\item \judge 网络分层越多，效率越高。
+\item \judge DNS 服务器可以提供别名服务。
+\item \judge UDP 提供可靠数据传输。
+\item \judge PPP 协议可以动态协商网络层地址。
+\item \judge 2PSK 比 2FSK 的频带利用率高。
+\end{enumerate}
+
+\sect{三、选择题（共 15 题，15 分）}
+% 原 PDF 题组前注为“不保证题目顺序，选项”。
+\noindent\pending{题目顺序和选项可能与原卷不同。}
+\begin{enumerate}[label=\arabic*.]
+\item \judge 如下图所示，主机 H1 向 H2 发送一个 \(2\,\mathrm{MB}\) 的文件有三种方式。\circlednum{1} 电路交换，建立时间为 \(32\,\mu\mathrm{s}\)，速度为 \(10\,\mathrm{Mbps}\)。\circlednum{2} 分组交换，分组长度为 \(400\,\mathrm{B}\)，忽略首部。\circlednum{3} 报文交换。电路交换的时间为 \(T_{\mathrm{cs}}\)，报文交换的时间为 \(T_{\mathrm{ms}}\)，分组交换的时间为 \(T_{\mathrm{ps}}\)，则三者的大小关系是？
+\examfigure{switching}{0.78\linewidth}
+\opts{\(T_{\mathrm{cs}}>T_{\mathrm{ms}}>T_{\mathrm{ps}}\)}
+     {\(T_{\mathrm{ms}}>T_{\mathrm{ps}}>T_{\mathrm{cs}}\)}
+     {\(T_{\mathrm{ms}}>T_{\mathrm{cs}}>T_{\mathrm{ps}}\)}
+     {\(T_{\mathrm{ps}}>T_{\mathrm{ms}}>T_{\mathrm{cs}}\)}
+
+\item \judge 如图所示的支持 VLAN 划分的交换机，已按端口划分了 3 个 VLAN，部分端口连接主机的 IP 地址和 MAC 地址如图所示。ARP 表结构为〈IP 地址，MAC 地址，TTL〉。下列选项中，哪一项可能出现在 H7 的 ARP 表中？
+\examfigure{vlan}{0.98\linewidth}
+\optss{192.168.3.81，00-18-A2-3B-36-21，14:32:00}
+      {192.168.3.91，00-3E-C2-39-12-B5，14:37:00}
+      {192.168.3.125，00-E5-78-4A-09-B2，14:35:00}
+      {192.168.3.129，00-08-6E-05-A7-82，14:52:00}
+
+\item \judge 某无噪声理想信道带宽为 \(4\,\mathrm{MHz}\)，采用 QAM 调制。若该信道的最大数据传输率是 \(48\,\mathrm{Mbps}\)，则该信道采用的 QAM 调制方案是？
+\opts{QAM-16}{QAM-32}{QAM-64}{QAM-128}
+
+\item \judge 100Base-T 以太网使用的导向传输介质是？
+\opts{双绞线}{单模光纤}{多模光纤}{同轴电缆}
+
+\item \judge 下列选项中，不属于物理层接口规范定义范畴的是？
+\opts{接口形状}{引脚功能}{物理地址}{信号电平}
+
+\item \judge 某差错编码的编码集为 \(\{\mathtt{10011010},\mathtt{01011100},\mathtt{11110000},\mathtt{00001111}\}\)，其检错和纠错能力是？
+\optss{可以检测不超过 2 位错，检错率 \(100\%\)。可纠正不超过 1 位错。}
+      {可以检测不超过 2 位错，检错率 \(100\%\)。可纠正不超过 2 位错。}
+      {可以检测不超过 3 位错，检错率 \(100\%\)。可纠正不超过 1 位错。}
+      {可以检测不超过 3 位错，检错率 \(100\%\)。可纠正不超过 2 位错。}
+
+% 原 PDF “P 数据报”按上下文补写为“IP 数据报”。
+\Needspace{6\baselineskip}
+\item \judge 一台新接入网络的主机 H 通过 DHCP 服务器动态请求 IP 地址，与 DHCP 服务器交换 DHCP 报文的过程如下图所示。封装 DHCP 的 REQUEST 报文的 IP 数据报的目的 IP 地址和源 IP 地址分别是？
+\examfigure{dhcp}{0.45\linewidth}
+\optss{192.168.5.1，0.0.0.0}
+      {192.168.5.1，192.168.5.9}
+      {255.255.255.255，0.0.0.0}
+      {255.255.255.255，192.168.5.9}
+
+\item \judge 假设路由器采用端口复用 NAT，转发时重新分配源端口，UDP 校验和已启用，内网中主机 H 的 IP 地址为 192.168.1.5/24。若 H 运行某应用向 Internet 发送一个 UDP 报文段，则路由器在转发封装该 UDP 报文段的 IP 数据报的过程中，UDP 报文的首部字段会被修改的是？
+\begin{enumerate}[label=\Roman*.,leftmargin=2.2em]
+\item 源端口号
+\item 目的端口号
+\item 总长度
+\item 校验和
+\end{enumerate}
+\opts{仅 I、III}{仅 I、IV}{仅 II、III}{仅 II、IV}
+
+\item \judge 关于 POP3，正确的是？
+\begin{enumerate}[label=\Roman*.,leftmargin=2.2em]
+\item 支持用户代理从邮件服务器读取邮件
+\item 支持用户代理向邮件服务器发送邮件
+\item 支持邮件服务器之间发送与接收邮件
+\item 支持一条 TCP 连接收取多封邮件
+\end{enumerate}
+\opts{I、IV}{II、III}{I、II、III}{I、III、IV}
+
+\item \judge 在路由器体系结构中，完成路由表（或称转发表）检索与匹配，并决策转发路径的是？
+\opts{输入端口}{输出端口}{交换结构}{路由处理器}
+
+% 原 PDF 将 CSMA/CD、CSMA/CA 的斜线写成反斜线，按通用记法统一。
+\item \judge 在下列选项中，是信道划分协议的 MAC 协议是？
+\opts{CSMA/CD}{CDMA}{CSMA/CA}{ALOHA}
+
+\Needspace{5\baselineskip}
+\item \judge 浏览器新建一条 HTTP/1.1 流水持久连接，获取 HTML 后再从同一服务器请求 3 张小图。忽略 DNS 查询、处理及发送时延，共需多少时间？
+\opts{3 RTT}{4 RTT}{5 RTT}{6 RTT}
+
+\item \judge 各 DNS 服务器均无缓存。对于有 A 记录且无别名的域名，本地解析器逐级迭代查询时，哪台服务器向它给出最终的 IPv4 地址？
+\opts{本地域名服务器}{根域名服务器}{顶级域名服务器}{权威域名服务器}
+
+\item \judge 取决于报文长度和链路带宽的是？
+\opts{传播延迟}{传输延迟}{节点处理延迟}{排队延迟}
+
+\item \judge \pending{原回忆稿仅记“忘了”，题干与选项均缺。}
+\end{enumerate}
+
+\sect{四、简答题（共 5 题，70 分）}
+
+\problem{4.1\pts{5}}
+\examfigure{distribution}{0.80\linewidth}
+假设服务器为 1000 个客户分发文件 \(F\)，\(F\) 的大小为 100~MB，服务器的上行带宽 \(u_s\) 为 10~Gbps，每个客户的上行带宽 \(u\) 为 10~Mbps，下行带宽 \(d\) 为 100~Mbps。
+\begin{enumerate}[label=(\arabic*)]
+  \item 采用客户机/服务器结构进行文件分发，至少需要多少时间？
+  \item 若改用 P2P 方式进行文件分发，至少需要多少时间？
+  \item \pending{依课件补拟} 在 Napster 式集中目录系统中，一个用户如何找到持有所需文件的对等方？文件由谁发给该用户？
+\end{enumerate}
+
+\problem{4.2\pts{9}}
+客户端 \(S\) 主动建立 FTP 的 TCP 数据连接，向 \(H\) 上传 12000 B。初始序号 1000，MSS 为 1000 B，初始拥塞窗口为 1 MSS，慢启动阈值为 4 MSS。RTT 为 100 ms，往返对称。按轮发送满长段，第三次握手携带首段，每段立即确认，无丢包，忽略发送和处理时延。达到阈值后，每过一个完整发送轮次，拥塞窗口增加 1 MSS。
+\begin{enumerate}[label=(\arabic*)]
+  \item \(S\) 与 \(H\) 交互过程中，第二次握手的 SYN 和 ACK 标志位分别是多少？第三次握手的序号为多少？
+  \item \(S\) 收到确认号 3001、8001 时，拥塞窗口分别为多少字节？从 \(S\) 发出 SYN 到 \(H\) 收齐文件并发出最后一个 ACK，共经过多久？
+  \item 传输结束时 \(S\) 所发出的 FIN 段序号为多少？第二次挥手的确认序列号为多少？
+\end{enumerate}
+
+\problem{4.3\pts{23}（2025 年考研题改编）}
+\examfigure{satellite}{0.96\linewidth}
+\recallnote{图中左右两端的调制解调设备依次记作 TR1、TR2，右侧设备名按原图下注释校正}
+\begin{enumerate}[label=(\arabic*)]
+  \item 忽略卫星信号中继和 TR1、TR2 调制解调开销，则 R1 到 R2 之间的卫星链路单向传播时延是多少？R1 到 R2 之间的单向时延带宽积是多少？主机 \(H\) 向总部服务器传输数据时可达到的最大吞吐量是多少？若忽略各层协议首部开销以及在以太网的时延，则 R1 向 R2 传输一个 4000~B 的文件，至少需要多长时间？
+  \item 为支持卫星链路间 R1 向 R2 传输数据，设计可靠数据传输协议 SLP，需要实现哪些机制？这些机制分别是为了解决哪些问题（或实现了哪些作用）？
+  \item
+  \begin{minipage}[t]{0.62\linewidth}
+    （2021 年期末题改编）基于 GBN 实现 SLP 协议，R1 向 R2 发送的数据帧长为 1000~B，忽略 ACK 帧长度。\(D_x\) 表示 R1 向 R2 发送的数据帧，\(x\) 是帧序号，\(A_x\) 为 R2 向 R1 的确认帧，表示 R2 正确接收了序号为 \(x\) 的数据帧。数据帧的序号字段和确认帧的确认序号字段均为 3 比特。\(t_0\) 是初始时刻，初始序号为 0。回答以下问题。
+    \begin{enumerate}[label=\circlednum{\arabic*},leftmargin=1.65em]
+      \item R1 的最大发送窗口是多少？
+      \item \(t_1\) 时刻，R2 发送的确认帧的确认序号是多少？
+      \item 从 \(t_2\) 时刻起，到 \(t_3\) 时刻止，R1 重传了哪些帧？（请用 \(D_x\) 形式给出）
+      \item 从 \(t_3\) 时刻起，R1 在不出现超时且未收到新的确认帧之前，最多还可以发送哪些帧？（请用 \(D_x\) 形式给出）
+      \item R1 可以达到的最大信道利用率是多少？
+    \end{enumerate}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.35\linewidth}
+    \vspace{0pt}
+    \examfigure{gbn}{\linewidth}
+  \end{minipage}
+\end{enumerate}
+
+\problem{4.4\pts{20}}
+某单位将地址块 \texttt{204.5.7.0/24} 恰好划成四个互不重叠的局域网。局域网 2 至少需要 60 个可用主机地址。局域网 1 中某主机的默认网关是 \texttt{204.5.7.193}，掩码是 \texttt{255.255.255.224}。局域网 4 的前缀为 \texttt{204.5.7.0/25}。
+
+三台路由器的互联链路代价相同。R1 的 E4 地址为 \texttt{204.5.8.33/30}，R3 的 E5 地址为 \texttt{204.5.8.17/30}。图中标注的接口号均属于紧邻的路由器。
+
+{\centering\par\smallskip
+% 第 4.4 题。每段链路上的接口标号靠近其所属路由器。
+\par\smallskip
+{\centering
+\begin{tikzpicture}[
+  x=1cm,y=1cm, line cap=round,line join=round,
+  link/.style={line width=.72pt},
+  port/.style={font=\sffamily\fontsize{9}{10}\selectfont,inner sep=1.6pt},
+  equipment/.style={font=\sffamily\bfseries\small,inner sep=1.5pt},
+  netname/.style={font=\small,inner sep=0pt},
+  pics/router/.style={code={
+    \draw[fill=white,line width=.7pt]
+      (-.42,.10) -- (-.42,-.13) arc[start angle=180,end angle=360,x radius=.42,y radius=.14]
+      -- (.42,.10) -- cycle;
+    \draw[fill=white,line width=.7pt] (0,.10) ellipse[x radius=.42,y radius=.16];
+    \draw[line width=.65pt] (-.23,.165) -- (.23,.035) -- (.145,.035)
+      (.23,.035) -- (.18,.083)
+      (-.23,.035) -- (.23,.165) -- (.155,.165)
+      (.23,.165) -- (.19,.116);
+  }},
+  pics/lan/.style={code={
+    \draw[fill=white,line width=.7pt] (0,0) ellipse[x radius=.86,y radius=.30];
+    \node[netname] at (0,0) {局域网\,#1};
+  }}
+]
+  \coordinate (ISP) at (1.1,.05);
+  \coordinate (R1) at (4.05,.05);
+  \coordinate (R2) at (7.1,2.27);
+  \coordinate (R3) at (10.15,.05);
+  \coordinate (DNS) at (3.12,2.27);
+  \coordinate (LAN1) at (11.85,2.27);
+  \coordinate (LAN2) at (13.22,.05);
+  \coordinate (LAN3) at (10.15,-1.08);
+  \coordinate (LAN4) at (4.05,-1.08);
+
+  \draw[link] (ISP) -- node[pos=.74,above,port]{E1} (R1);
+  \draw[link] (R1) -- node[pos=.48,left,port]{L0} (LAN4);
+  \draw[link] (R1) -- node[pos=.28,above left,port]{E4}
+                       node[pos=.77,above left,port]{E6} (R2);
+  \draw[link] (R1) -- node[pos=.14,below,port]{E2}
+                       node[pos=.86,below,port]{E5} (R3);
+  \draw[link] (DNS) -- node[pos=.80,above,port]{L2} (R2);
+  \draw[link] (R2) -- node[pos=.16,above,port]{L3} (LAN1);
+  \draw[link] (R2) -- node[pos=.23,above right,port]{E7}
+                       node[pos=.72,above right,port]{E3} (R3);
+  \draw[link] (R3) -- node[pos=.26,above,port]{L4} (LAN2);
+  \draw[link] (R3) -- node[pos=.48,right,port]{L1} (LAN3);
+
+  \begin{scope}[shift={(ISP)}]
+    \draw[fill=white,line width=.7pt]
+      (-.70,-.23) .. controls (-1.03,-.21) and (-1.04,.14) .. (-.76,.22)
+      .. controls (-.75,.54) and (-.35,.60) .. (-.14,.43)
+      .. controls (.11,.72) and (.57,.57) .. (.60,.33)
+      .. controls (1.02,.37) and (1.10,-.17) .. (.70,-.23) -- cycle;
+    \node[netname] at (0,.07) {Internet};
+    \node[font=\footnotesize,inner sep=0pt] at (0,-.49) {上游 192.168.1.17};
+  \end{scope}
+  \begin{scope}[shift={(DNS)}]
+    \draw[line width=.7pt,fill=white,rounded corners=1pt] (-.34,-.28) rectangle (.34,.30);
+    \foreach \level in {-.17,.015,.20} {
+      \draw[line width=.6pt] (-.23,\level) -- (.08,\level);
+      \fill (.22,\level) circle[radius=.028];
+    }
+    \node[netname] at (0,.56) {DNS 服务器};
+    \node[font=\footnotesize,inner sep=0pt] at (0,-.50) {204.5.6.7};
+  \end{scope}
+  \foreach \device in {R1,R2,R3} {
+    \pic at (\device) {router};
+    \node[equipment,anchor=south,yshift=3.1mm] at (\device) {\device};
+  }
+  \foreach \index in {1,2,3,4} \pic at (LAN\index) {lan=\index};
+\end{tikzpicture}\par}
+\smallskip
+\par{\zihao{-5}图 4.4\quad 四个局域网、DNS 服务器及 Internet 出口}\par\smallskip}
+
+\begin{enumerate}[label=(\arabic*)]
+  \item R2 连接局域网 1 的接口地址是多少？
+  \item 局域网 3 有多少个可分配给主机的地址？写出首、末两个可用地址。
+  \item 为 R1 填写转发表的四列：目的网络、子网掩码、下一跳、出口。四个局域网和 DNS 主机按最少路由器跳数转发，其他目的地交给 ISP。按最长前缀匹配，表项尽可能少。本问只列上述目的地，省略本机地址和路由器互联链路的直连项。
+  \item RIP 报文由哪个传输层协议承载？相邻两个自治系统通过哪种路由协议交换可达性信息？该协议由哪个传输层协议承载？
+\end{enumerate}
+\recallnote{校订约定：回忆稿把两条互联地址记为 204.5.7.33/30、204.5.7.17/30，均落在局域网 4 内。练习版把这两个地址的第三段改为 8，并将原图出口旁的 192.168.1.17 解释为 ISP 下一跳。}
+
+\medskip\noindent 第（3）问答题表（行数自定）\par\nobreak\smallskip
+{\centering\small\renewcommand{\arraystretch}{1.36}
+\begin{tabular}{|p{3.0cm}|p{3.1cm}|p{3.3cm}|p{1.85cm}|}
+  \hline 目的网络 & 子网掩码 & 下一跳 & 出口\\ \hline
+  & & & \\ \hline & & & \\ \hline & & & \\ \hline
+  & & & \\ \hline & & & \\ \hline & & & \\ \hline
+\end{tabular}\par}
+
+% 给题干、拓扑和地址表预留同页空间。
+\Needspace{0.60\textheight}
+\problem{4.5\pts{13}}
+如下图所示，S1、S2 和 S3 是 100Base-T 的以太网交换机，Hub 是 100Base-T 的集线器，Hub 的比特再生时间为 \(1.51\,\mu\mathrm{s}\)。交换表结构为 \(\langle\)MAC 地址，端口\(\rangle\)。
+\examfigure{ethernet}{0.76\linewidth}
+
+各设备的 MAC 地址如下。
+{\par\centering
+\begin{tabular}{|c|c|}
+  \hline
+  \makebox[4.35cm]{无线 AP 802.11} & \makebox[4.60cm]{00-1a-2b-3c-4d-5a} \\ \hline
+  路由器 R & 00-1a-2b-3c-4d-5e \\ \hline
+  H1 & 00-1a-2b-3c-4d-51 \\ \hline
+  H2 & 00-1a-2b-3c-4d-52 \\ \hline
+  H3 & 00-1a-2b-3c-4d-53 \\ \hline
+  H4 & 00-1a-2b-3c-4d-54 \\ \hline
+  H5 & 00-1a-2b-3c-4d-55 \\ \hline
+  H6 & 00-1a-2b-3c-4d-56 \\ \hline
+  H7 & 00-1a-2b-3c-4d-57 \\ \hline
+  H8 & 00-1a-2b-3c-4d-58 \\ \hline
+\end{tabular}\par}
+\recallnote{原图未标出 H6 的接入位置，各小问均不涉及 H6}
+
+请回答下列问题。
+\begin{enumerate}[label=(\arabic*)]
+  \item 若初始时 S1、S2 和 S3 的交换表均为空，H1 向 H7 发送一个帧，则 H1 发往无线 AP 的帧 \(F\) 中地址 1、地址 2 和地址 3 分别为多少？H7 收到的封装 \(F\) 的以太网帧中，目的 MAC 地址和源 MAC 地址分别为多少？在 H7 收到 H1 的帧但尚未回复时，S1、S2 和 S3 的交换表分别为怎样的？
+  \item 若 H4、H5、H7、H8 均充分发送了数据，此时 H4 向 H5 发送一个帧 \(F_2\)，H7 向 H8 发送一个数据帧 \(F_3\)。S3 和 S1 将如何处理 \(F_2\) 和 \(F_3\)？
+  \item 若 H7 和 H8 发送数据时发生了 2 次冲突，则 H7 最长等待多久后再次探测信道？若 H7 和 H8 间的链路传播速率为 200000~km/s，则 H7 与 H8 之间最多间隔多远？从 H7 发送数据起，若发生了数据冲突，最长经过多久才能被 H7 探测到？
+\end{enumerate}
+
+\end{document}
