@@ -1,0 +1,184 @@
+\documentclass[zihao=-4,a4paper,fontset=windows]{ctexart}
+% ---------- 版心：左侧留出密封线位置 ----------
+\usepackage[a4paper,left=2.9cm,right=2.9cm,top=2.3cm,bottom=2.4cm,headsep=0.4cm,footskip=0.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+% ---------- 字体：Times New Roman + 宋体/黑体，与 HIT 试卷一致 ----------
+\setmainfont{Times New Roman}
+\usepackage{newtxmath}
+\usepackage{bm}
+\setCJKmainfont[AutoFakeBold=2.5]{SimSun}
+\setCJKsansfont{SimHei}
+\xeCJKDeclareCharClass{CJK}{"2460 -> "2462}
+\newCJKfontfamily\stliti{STLiti}
+\linespread{1.08}\selectfont
+
+\usepackage{enumitem}
+\usepackage{booktabs,array,multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+% ---------- 页眉页脚 ----------
+\newcommand{\coursename}{计算机网络A}
+\newcommand{\pagefoot}{\zihao{5}\textbf{第\thepage 页（共\pageref{LastPage}页）}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\zihao{-5}\coursename}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.6pt}
+\fancyfoot[R]{\pagefoot}
+\fancyfootoffset[L]{0pt}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.6pt}\fancyfoot[R]{\pagefoot}\fancyfootoffset[L]{0pt}}
+
+% ---------- 常用命令 ----------
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate,1]{leftmargin=2.2em}
+% 选择题选项：\opts 两列排布（短选项），\optss 每项一行（长选项）
+\newcommand{\opts}[4]{\par\nopagebreak\noindent\hspace*{1.5em}%
+  \begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}A. #1 & B. #2\\ C. #3 & D. #4\end{tabular}\par}
+\newcommand{\optss}[4]{\par\nopagebreak\noindent\hspace*{1.5em}%
+  \begin{tabular}{@{}p{0.92\linewidth}@{}}A. #1\\ B. #2\\ C. #3\\ D. #4\end{tabular}\par}
+\newcommand{\blank}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\judge}{（\hspace{1.5em}）}
+\newcommand{\pts}[1]{（#1分）}
+\newcommand{\sect}[1]{\par\needspace{5\baselineskip}\medskip\noindent{\zihao{4}\heiti #1}\par\smallskip}
+\newcommand{\ans}[1]{\textcolor{blue!60!black}{#1}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\problem}[1]{\par\addvspace{\medskipamount}\needspace{4\baselineskip}\noindent\textbf{#1}\par\nopagebreak}
+
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000 \clubpenalty=10000
+\begin{document}
+\thispagestyle{firstpage}
+\begin{center}
+{\zihao{3}\heiti 计算机网络A期末考试（回忆版）}\\[2mm]
+{\zihao{4}\heiti 参考答案}
+\end{center}
+\noindent{\small\textbf{回忆者：}RadiantAbyss、鸣濑白羽、Jerry、hammer、hwh 等 HITCS 群友}\par
+\noindent{\small\textbf{难度说明}\quad 部分选择题只记得考点，原题的具体条件和干扰选项未能完整还原，因此本卷选择题整体比实际考试简单得多。}\par
+\noindent{\small\textbf{题注}\quad 选择第 17、18 题及判断第 2～5 题为补充练习。选择第 20～25 题为补足 25 题选自历年 408，各题出处见试卷卷首。选择第 11 题因条件缺失，只给出列式。}\par
+
+\sect{一、填空题（共 8 题）}
+\begin{enumerate}[label=\arabic*.]
+\item 表示层。
+\item 排队；传输（发送）。拥塞时分组在队列中的等待时间通常增加；分组长为 \(L\) 比特、链路传输速率为 \(R\) bit/s 时，传输时延为 \(L/R\)。
+\item 网络核心（核心网，也称核心网络）。网络核心由互联的路由器等分组转发设备组成。
+\item 4；7。检出 3 位差错要求 \(d_{\min}\geq 3+1\)，纠正 3 位差错要求 \(d_{\min}\geq 2\times3+1\)。
+\item 轮询协议（polling）。
+\item SMTP（简单邮件传输协议）。
+\item 连续收到 3 个指向同一确认号的冗余 ACK（重复 ACK）。首次确认之后，同一确认号又重复出现 3 次，经典 TCP 据此触发快速重传。报文段乱序也可能产生重复 ACK，仅凭这些 ACK 无法判定发生了比特差错。
+\item 量化。完整过程为采样、量化、编码。
+\end{enumerate}
+
+\sect{二、选择题参考答案（编号对应试卷）}
+\begin{enumerate}[label=\arabic*.]
+\item C，\(126\) ms。每个分组长 8000 bit，在四段链路上的发送时间依次为 \(4,8,2,4\) ms。四个队列同时开始处理背景分组，因此各链路分别在 \(t=4,24,4,0\) ms 时清空初始队列。
+\par 第一个目标分组在第一段等到 4 ms 才开始发送，8 ms 到达第二段。此时第二段仍在发送背景分组，要等到 24 ms 才能转发它。该分组离开第二、三、四段的时刻依次为 32、34、38 ms。后续 11 个分组由第二段每隔 8 ms 送出一个，后两段来得及转发，最后一个分组在 \(38+11\times8=\mathbf{126}\) ms 时到达。
+\item D。① Alice 的邮件客户端用 SMTP 向自己的邮件服务器提交邮件。② Alice 的邮件服务器用 SMTP 将邮件投递给 Bob 的邮件服务器。③ Bob 的客户端可以用 POP3 取信。因此三个阶段依次为 SMTP、SMTP、POP3。
+\item C。按题设 25 MB 计算，最短分发时间为 \(\mathbf{100}\) s。文件大小 \(F=25\times8=200\) Mbit。服务器至少要上传一份，耗时至少 \(200/20=10\) s；每个客户下载一份至少需要 \(200/10=20\) s。20 个客户一共需要收到 \(20\times200=4000\) Mbit，服务器与所有客户合计最多以 \(20+20\times1=40\) Mb/s 上传，因此至少需要 \(4000/40=100\) s。理想模型取三个下界的最大值。
+\item B。40 B 是基本首部的长度。扩展首部另计；IPv6 基本首部没有首部校验和。需要分片时由源主机处理。
+\item B。RIP 的有效跳数最大为 15，16 表示不可达。这条通告只排除了经该邻居的路线，其他邻居仍可能有路由。
+\item D。第一段链路上，H 把帧交给默认网关 R1，地址为 \((h,a)\)。最后一段链路上，R2 用自己的内网口给直连的 S 发帧，地址为 \((b,s)\)。TCP 端口映射不决定这两对 MAC 地址。
+\item D。信号单程要 \(800/(2\times10^8)=4\,\mu\mathrm{s}\)。最坏情况下发送方在约 \(8\,\mu\mathrm{s}\) 后才检测到碰撞，故帧长至少为 \(100\times10^6\times8\times10^{-6}=800\) bit。400 bit 只算了单程。
+\item A。\(R=\texttt{1100}\)。由 \(G(x)=x^4+x+1\) 得除数 \(\texttt{10011}\)。最高次是 4，所以在 \(D=\texttt{10111}\) 后补四个 0，得到 \(\texttt{101110000}\)。每次将除数的首个 1 对齐当前最高位的 1，再异或。
+\[
+\begin{aligned}
+\texttt{101110000}\oplus\texttt{100110000}&=\texttt{001000000},\\
+\texttt{001000000}\oplus\texttt{001001100}&=\texttt{000001100}.
+\end{aligned}
+\]
+余数占四位，取 \(\texttt{1100}\)。完整发送码字为 \(D\mathbin\Vert R=\texttt{101111100}\)。
+\item B。只比较每一位开始处与前一位末尾的电平。第 2、6、7 位在位首发生跳变，其余位首电平延续，因此读得 \texttt{1011 1001}。
+\item B。H 发出的无线帧由 AP 接收，故地址 1 为 AP（\texttt{9b}）；发送该帧的是 H，地址 2 为 H（\texttt{9a}）。IP 分组要去外网，本地链路上的下一跳是默认网关 R，地址 3 为 R 的局域网接口（\texttt{9c}）。
+\item 若采用基本接入，忽略传播时延，信道从再次侦听为空闲起一直空闲到 A 开始发送，则 A 先等待 DIFS 和 3 个退避时隙，再发送数据帧。B 收全后等待 SIFS，然后发送 ACK。计至 A 收全 ACK，最短时间为 \(T_{\min}=34+3\times9+T_{\mathrm{DATA}}+16+T_{\mathrm{ACK}}=77+T_{\mathrm{DATA}}+T_{\mathrm{ACK}}\)（各项均以微秒计）。两帧的发送时长尚未还原，无法唯一确定选项。
+\item C。拥塞窗口从 1 增至 8 MSS。按每轮 ACK 正常返回、在阈值 4 转入拥塞避免的模型，依次为 \(1,2,4,5,6,7,8\)，共 6 个 RTT。
+\item D。第一段覆盖序号 200 至 499，第二段覆盖 500 至 999。乙收齐后期望收到的下一个字节序号为 \(200+300+500=\mathbf{1000}\)。
+\item B。每个比特占 4 个码片。要解出 A 的数据，用 A 的码片 \((1,1,1,1)\) 分别与三组接收值做内积，再除以 4。由于 A 的码片全为 \(+1\)，直接求每组的平均值即可。
+\[
+ (2+0+2+0)/4=+1,\quad (0-2+0-2)/4=-1,\quad (0+2+0+2)/4=+1.
+\]
+正值对应比特 1，负值对应比特 0，故 A 发送的是 \texttt{101}。
+\item D，节省 \(50\) ms。HTTP/1.0 串行非持久连接下，HTML 和 3 幅图各需 1 个 RTT 建连、1 个 RTT 请求并接收对象，共 \(4\times2=8\) 个 RTT。HTTP/1.1 的流水持久连接先用 1 个 RTT 建连，再用 1 个 RTT 取回 HTML；三个图像请求接连发出，收齐响应再用 1 个 RTT，共 3 个 RTT。两者相差 \((8-3)\times10=50\) ms。其中复用连接省去建立三条新连接的等待（每条 1 个 RTT），对三个图像请求使用流水线又省去 2 个 RTT。
+\item C。Cookie 由客户端的浏览器保存。后续请求满足域名、路径等发送条件时，浏览器把它放入 \texttt{Cookie} 请求首部。服务器可以另存与会话标识对应的登录状态。
+\item C，64-QAM。按题设模型，最高码元速率为 \(2W=8\times10^6\) 波特。达到 \(48\,\mathrm{Mb/s}\) 时，每个码元须携带 \(48/8=6\) bit，对应 \(2^6=64\) 个星座点。
+\item C，查询默认网关 \texttt{192.168.3.254} 的 MAC 地址。按 H4 的 /25 掩码，H4 属于 \texttt{192.168.3.128/25}，H1 属于 \texttt{192.168.3.0/25}。H4 选择默认路由，下一跳是网关，因此 ARP 请求的目标 IP 填网关地址。H1 也能收到这个以太网广播，但请求查询的是网关；待转发的 IP 分组的目的地址仍是 H1。
+\item C，接口 2。目的地址 \texttt{169.96.40.5} 同时匹配 /23、/25、/27，也匹配默认路由 /0。其中 /27 的前缀最长，覆盖 \texttt{169.96.40.0} 至 \texttt{169.96.40.31}，查表得接口 2。
+\item D。设信号有 \(M\) 种状态。30 dB 对应的信噪比为 \(10^{30/10}=1000\)。由 \(2W\log_2 M\ge W\log_2(1+1000)\) 得 \(M^2\ge1001\)，满足条件的最小整数是 32。
+\item D。3 比特序号对应 8 个序号，收发窗口各为 4。在 \(t_1\) 收到 \(\mathrm{ACK}_0\)，窗口从 \(0\sim3\) 滑到 \(1\sim4\)，可以发送 \(F_4\)。\(t_2\) 时 \(F_1\) 超时，SR 只重传 \(F_1\)。
+\item B。数据部分共 \(1580-20=1560\) B。每个非末片最多装 \(\lfloor(800-20)/8\rfloor\times8=776\) B，三片的数据长度为 776、776、8 B。第二片总长 \(776+20=796\) B，后面还有一片，故 \(\mathrm{MF}=1\)。
+\item B。每将一个 CIDR 块等分为两个，子网数增加 1。从 1 个子网分到 5 个，只能做 4 次二分。沿同一分支连分 4 次，可得到一个 /21、一个 /22、一个 /23 和两个 /24。最长可达 /24，最小子网有 \(2^8-2=254\) 个可用主机地址。
+\item D。C 在 0 ms 发 FIN。S 最早在 25 ms 收到并立即发回 FIN 和 ACK。C 在 50 ms 收到，发出最后的 ACK，进入 TIME\_WAIT；再经 \(2\mathrm{MSL}=1600\) ms，于 1650 ms 关闭。S 在 75 ms 收到最后的 ACK 即可关闭。
+\item D。本地 DNS 已缓存目标地址时，建立 TCP 连接和请求网页各用 1 个 RTT，共 20 ms。若从根域名服务器查起，还要先后查询根、\texttt{.com} 顶级域和 \texttt{abc.com} 权威域名服务器，增加 3 个 RTT，合计 50 ms。
+\end{enumerate}
+\sect{三、判断题（共 5 题）}
+\begin{enumerate}[label=\arabic*.]
+\item 错。二层以太网交换机收到帧时，用源 MAC 地址和入端口建立或更新 MAC 地址转发表；转发时才按目的 MAC 地址查表。路由表用于网络层的路由选择。
+\item 对。在迭代查询中，服务器可以返回转介信息，由查询方继续向被指出的域名服务器查询。
+\item 错。TCP 的累计确认号表示期望按序收到的下一个字节序号。确认号为 1001，表示已按序收到序号 1000 为止的数据。
+\item 对。IPv4 片偏移以 8 字节为单位，下一片的起点必须能用这个单位表示，所以每个非末片的数据长度须按 8 字节对齐。
+\item 错。信号传播需要时间。远端站点可能已经开始发送，而它的信号尚未到达本站，此时本站仍会监听到信道空闲。
+\end{enumerate}
+
+\sect{四、计算与分析题}
+\problem{1. 子网划分与路由}
+\begin{enumerate}[label=(\arabic*)]
+\item H2 在 \texttt{201.11.1.32/27} 中，经 S2 与 R3 的 E3 同网。网关为 \texttt{201.11.1.34}，掩码为 \texttt{255.255.255.224}。
+\item 下表均省略前三个字节 \texttt{201.11.1}。按四个子网恰好划完 \texttt{/24} 计算。H2 已占用 \texttt{.32/27}，所以容纳 120 台的 \texttt{/25} 只能放在高半段，容纳 60 台的 \texttt{/26} 随之确定。
+\par\smallskip\noindent\begin{tabular}{@{}lccc@{}}\toprule
+子网 & 网络前缀 & 可用主机范围 & 广播地址\\\midrule
+局域网 1 & \texttt{.64/26} & .65 至 .126 & .127\\
+局域网 2 & \texttt{.128/25} & .129 至 .254 & .255\\
+局域网 3 & \texttt{.0/27} & .1 至 .30 & .31\\
+H2 所在子网 & \texttt{.32/27} & .33 至 .62 & .63\\\bottomrule\end{tabular}
+\item 下表只列网络路由，所有以点起头的目的地址和下一跳均省略 \texttt{201.11}。假设出 Internet 的默认路由经 R1，仅聚合题中已分配的网段。R4 的 E1、E2、E3 分别连到 R1、R2、R3。局域网 3 和 H2 子网都经 R3，可合为 \texttt{201.11.1.0/26}。H1 所在网经 R1、R2 等跳，经 R1 时可用默认项；R2 与 R3 的互联段也有两个等价方向，下表取 R2。
+\par\smallskip\noindent{\small\begin{tabular}{@{}llll@{}}\toprule
+目的网络地址 & 下一跳 IP & 子网掩码 & 端口\\\midrule
+\texttt{.3.0} & 直连 & 255.255.255.252 & E1\\
+\texttt{.3.12} & 直连 & 255.255.255.252 & E2\\
+\texttt{.3.8} & 直连 & 255.255.255.252 & E3\\
+\texttt{.1.64} & 直连 & 255.255.255.192 & E4\\
+\texttt{.5.116} & 直连 & 255.255.255.252 & E5\\
+\texttt{.1.0} & \texttt{.3.10} & 255.255.255.192 & E3\\
+\texttt{.1.128} & \texttt{.3.14} & 255.255.255.128 & E2\\
+\texttt{.3.4} & \texttt{.3.14} & 255.255.255.252 & E2\\
+\texttt{0.0.0.0} & \texttt{.3.1} & 0.0.0.0 & E1\\\bottomrule\end{tabular}}
+\item H1 为 \texttt{201.11.2.3/29}，经 S1 可直接到达 R1 的 E2（\texttt{201.11.2.1}）和 R2 的 E1（\texttt{201.11.2.2}）。这两个地址均可作为默认网关。
+\end{enumerate}
+
+\problem{2. DHCP、交换机自学习与集线器}
+\begin{enumerate}[label=(\arabic*)]
+\item E1：子网 \texttt{203.0.113.0/30}，掩码 \texttt{255.255.255.252}。E2：子网 \texttt{192.168.1.0/24}，掩码 \texttt{255.255.255.0}。
+\item Discover 源 IP 为 \texttt{0.0.0.0}，目的为 \texttt{255.255.255.255}。Offer 源 IP 为 \texttt{192.168.1.100}，目的为 \texttt{255.255.255.255}。Request 帧源 MAC 为 H1 的 \texttt{12-12-12-12-12-12}；ACK 帧源 MAC 为服务器的 \texttt{62-62-62-62-62-62}。根据广播条件，两帧的目的 MAC 都是 \texttt{FF-FF-FF-FF-FF-FF}。
+\item H2 的 MAC 为 \texttt{22-22-22-22-22-22}。交换机 S1 把它记在端口 S3（连 Hub1），交换机 S2 把它记在端口 S1（连交换机 S1）。每张表只有这一项；H5 接收后没有发帧。
+\item H1 只收到 \(F_1\)，H5 收到 \(F_1,F_2\)。发 \(F_1\) 时目的 H4 未知，交换机泛洪。返回 \(F_2\) 时，交换机已学到 H2 的端口，因而不会把帧转给 H1；H5 与发送方 H4 在同一个集线器上，能听到 \(F_2\)。
+\item 100 Mbps 半双工以太网的争用期为 \(512/10^8=5.12\,\mu\mathrm{s}\)。扣去往返的集线器时延，电缆单程最多用 \((5.12-2\times1.56)/2=1.00\,\mu\mathrm{s}\)，H4 至 H5 的总距离最大为 \(200\,\mathrm{m}\)。
+\end{enumerate}
+
+\problem{3. TCP 连接建立与数据传输}
+\begin{enumerate}[label=(\arabic*)]
+\item Client 发 SYN：\(\mathrm{SYN}=1,\ \mathrm{ACK}=0,\ \mathrm{seq}=2000\)。
+\item Server 发 SYN+ACK：\(\mathrm{SYN}=1,\ \mathrm{ACK}=1,\ \mathrm{seq}=8000,\ \mathrm{ack}=2001\)。
+\item Client 的 SYN 占一个序号，第三次握手携带的数据从序号 2001 开始。Server 返回的确认号为 \(2001+200=\mathbf{2201}\)。
+\item 按两个方向传播时间各为半个 RTT、立即确认、忽略发送和处理耗时的课堂模型。以客户发送 SYN 为零点，\(1.5\) RTT 时服务器收到第三次握手，开始发送数据。窗口从 1 到 8 MSS 经历 \(1,2,4,5,6,7,8\) 七个取值，等六轮确认。首次达到 8 MSS 的时刻为 \(1.5+6=\mathbf{7.5}\) RTT。
+\item \(30\,\mathrm{kB}=30\,000\,\mathrm{B}\)，共 30 段。各轮实际发送 \(1,2,4,5,6,7,5\) 段，前六轮已发 25 段，最后五段于第 \(7.5\) RTT 发出，客户在第 \(\mathbf{8}\) RTT 收全。此处计时终点在客户。
+\item 题面所列的第 3、4 段通常只能各触发一个重复 ACK，靠这两段不足以触发“三个重复 ACK”。若把第三个重复 ACK 当作另外给定的事件，并取经典 TCP Reno、触发时在途量不超过 4 MSS，门限减半且至少为 2 MSS。收到覆盖全部数据的新 ACK 后退出快恢复，\(cwnd=2\) MSS，在途数据为零，最多新发 \(\min(2,3)\times1000=\mathbf{2000}\) B。仅凭接收窗口可得流量控制上限 3000 B；原题若用别的恢复算法，需按其规则核算。
+\end{enumerate}
+\problem{4. 停等协议、GBN 与 SR}
+\noindent 数据帧发送时间为 \(9000/10^7=0.9\) ms，ACK 发送时间为 \(1000/10^7=0.1\) ms。从开始发数据到收到完整 ACK 为 \(0.9+12+0.1+12=25\) ms。
+\begin{enumerate}[label=(\arabic*)]
+\item 信道利用率为 \(0.9/25=\mathbf{3.6\%}\)。
+\item 按题设每帧计 9000 bit，平均吞吐量为 \(9000/0.025=\mathbf{0.36}\) Mbps。
+\item 最小发送窗口为 \(\lceil25/0.9\rceil=\mathbf{28}\) 帧。
+\item GBN 要求 \(2^k-1\geq28\)，至少 \(\mathbf{5}\) 位。
+\item SR 两端窗口均为 28，要求 \(2^k\geq56\)，至少 \(\mathbf{6}\) 位。
+\item 0、1、2 号帧的确认到达后，最早未确认帧为 3，发送窗口覆盖 \(\{3,4,5,6\}\)。即使后续帧到达，GBN 的累计确认也无法跨过缺失的 3 号帧，最多可发到 \(\mathbf{6}\) 号帧。
+\end{enumerate}
+\end{document}

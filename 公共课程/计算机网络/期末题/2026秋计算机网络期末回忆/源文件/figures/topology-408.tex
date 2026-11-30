@@ -1,0 +1,173 @@
+\documentclass[tikz,border=0pt,multi=tikzpicture]{standalone}
+\usepackage[UTF8,fontset=windows]{ctex}
+\setmainfont{Times New Roman}
+\usetikzlibrary{arrows.meta,calc}
+% 两页分别对应原卷的 routing-topology.png 和 ethernet-topology.png。
+% 画布等比于原图；设备采用 408 试卷常见的黑白线描。
+\tikzset{
+  wire/.style={draw=black,line width=.65pt},
+  ink/.style={draw=black,line join=round,line cap=round,line width=.65pt},
+  port/.style={font=\fontsize{9}{10}\selectfont,inner sep=1.8pt},
+  label/.style={font=\bfseries\fontsize{10.2}{11.2}\selectfont,inner sep=1.7pt},
+  addr/.style={font=\fontsize{9.2}{10.3}\selectfont,inner sep=1.8pt},
+  pics/router/.style args={#1}{code={
+    \path[ink,fill=black!9] (-.49,.10) -- (-.49,-.15)
+      .. controls (-.46,-.39) and (.44,-.39) .. (.49,-.15)
+      -- (.49,.10) -- cycle;
+    \draw[ink,fill=black!15] (0,.10) ellipse [x radius=.49,y radius=.21];
+    \begin{scope}[shift={(0,.10)},x=1cm,y=.51cm]
+      \foreach \angle in {35,215}
+        \draw[black,line width=1pt,-{Latex[length=3pt,width=3.2pt]}]
+          (\angle:.055) -- (\angle:.37);
+      \foreach \angle in {145,325}
+        \draw[black,line width=1pt,-{Latex[length=3pt,width=3.2pt]}]
+          (\angle:.37) -- (\angle:.055);
+    \end{scope}
+    \node[font=\bfseries\fontsize{7.2}{8}\selectfont,inner sep=0pt]
+       at (0,-.208) {#1};
+  }},
+  pics/switch/.style={code={
+    \path[ink,fill=black!22] (-.48,.08) -- (.02,-.14) -- (.49,.10)
+      -- (.49,-.13) -- (.02,-.37) -- (-.48,-.15) -- cycle;
+    \path[ink,fill=black!8] (-.48,.08) -- (-.02,.32) -- (.49,.10) -- (.02,-.14) -- cycle;
+    \draw[ink] (.02,-.14) -- (.02,-.37);
+    \begin{scope}[cm={.82,-.36,.75,.40,(0,.095)}]
+      \foreach \y in {-.10,.12}
+        \draw[-{Latex[length=2.4pt,width=2.6pt]},line width=.68pt] (-.23,\y) -- (.24,\y);
+      \draw[-{Latex[length=2.4pt,width=2.6pt]},line width=.68pt] (.23,.015) -- (-.23,.015);
+    \end{scope}
+  }},
+  pics/hub/.style={code={
+    \path[ink,fill=black!14] (-.53,.08) -- (-.28,.26) -- (.52,.26) -- (.28,.08) -- cycle;
+    \path[ink,fill=black!27] (.28,.08) -- (.52,.26) -- (.52,.02) -- (.28,-.16) -- cycle;
+    \path[ink,fill=white] (-.53,.08) rectangle (.28,-.16);
+    \foreach \x in {-.43,-.27,-.11,.05}
+      \fill[black!83] (\x,-.085) rectangle ++(.105,.082);
+  }},
+  pics/pc/.style={code={
+    % 显示器、机座、键盘，沿用历年题中台式终端的画法。
+    \path[ink,fill=black!14] (-.35,-.15) -- (-.14,-.04) -- (.39,-.12)
+      -- (.18,-.24) -- cycle;
+    \path[ink,fill=black!24] (-.35,-.15) -- (.18,-.24) -- (.18,-.32)
+      -- (-.35,-.23) -- cycle;
+    \path[ink,fill=black!34] (.18,-.24) -- (.39,-.12) -- (.39,-.20) -- (.18,-.32) -- cycle;
+    \path[ink,fill=black!13] (-.26,.31) -- (-.07,.40) -- (.29,.33)
+      -- (.12,.24) -- cycle;
+    \path[ink,fill=black!27] (.12,.24) -- (.29,.33) -- (.28,-.06)
+      -- (.12,-.15) -- cycle;
+    \path[ink,fill=black!8] (-.26,.31) -- (.12,.24) -- (.12,-.15)
+      -- (-.26,-.08) -- cycle;
+    \path[draw=black,line width=.44pt,fill=white] (-.217,.25) -- (.075,.197)
+      -- (.075,-.073) -- (-.217,-.02) -- cycle;
+    \path[ink,fill=black!12] (-.42,-.28) -- (-.33,-.21) -- (.05,-.28)
+      -- (-.04,-.365) -- cycle;
+    \foreach \x in {-.31,-.24,-.17,-.10}
+      \draw[line width=.3pt] (\x,-.263) -- ++(-.035,-.031);
+  }},
+  pics/server/.style={code={
+    \path[ink,fill=black!12] (-.28,.35) -- (-.08,.48) -- (.30,.36) -- (.09,.23) -- cycle;
+    \path[ink,fill=black!24] (.09,.23) -- (.30,.36) -- (.30,-.28) -- (.09,-.41) -- cycle;
+    \path[ink,fill=black!6] (-.28,.35) -- (.09,.23) -- (.09,-.41) -- (-.28,-.29) -- cycle;
+    \foreach \y in {.21,.125}
+      \draw[line width=.75pt] (-.22,\y) -- (.025,\y-.078);
+    \fill (-.17,-.175) circle[radius=.022];
+  }},
+  pics/network/.style args={#1}{code={
+    \path[ink,fill=black!4] (-.63,-.15)
+      .. controls (-.97,-.15) and (-.98,.17) .. (-.72,.24)
+      .. controls (-.72,.42) and (-.48,.48) .. (-.30,.39)
+      .. controls (-.16,.59) and (.18,.54) .. (.29,.40)
+      .. controls (.54,.50) and (.78,.37) .. (.76,.20)
+      .. controls (1.01,.14) and (.96,-.18) .. (.71,-.22)
+      .. controls (.66,-.44) and (.35,-.47) .. (.17,-.36)
+      .. controls (-.07,-.53) and (-.38,-.45) .. (-.46,-.33)
+      .. controls (-.60,-.35) and (-.72,-.28) .. (-.63,-.15) -- cycle;
+    \node[font=\fontsize{9.8}{11}\selectfont,inner sep=0pt] at (0,.015) {#1};
+  }},
+}
+\newcommand{\xlabelat}[3]{\node[addr,above] at (#1,#2) {#3};}
+\newcommand{\xiface}[4]{\node[port,above] at (#1,#2) {#3};\node[addr,below] at (#1,#2) {#4};}
+\begin{document}
+\begin{tikzpicture}
+  \path[use as bounding box] (0,0) rectangle (17,9.94815);
+  \coordinate (R1) at (4.65,7.85); \coordinate (R2) at (12.15,7.85);
+  \coordinate (R4) at (4.65,3.18); \coordinate (R3) at (12.15,3.18);
+  \coordinate (S1) at (8.4,7.85); \coordinate (S2) at (12.15,1.65);
+  \coordinate (H1) at (8.4,9.40); \coordinate (H2) at (12.15,.51);
+  \coordinate (dns) at (1.08,3.18); \coordinate (net) at (1.08,7.85);
+  \coordinate (lan1) at (4.65,1.02);
+  \coordinate (lan2) at (15.90,7.85); \coordinate (lan3) at (15.90,3.18);
+  \draw[wire] (net)--(R1)--(S1)--(R2)--(lan2) (H1)--(S1)
+    (R1)--(R4)--(R3)--(R2) (R4)--(R2) (dns)--(R4)--(lan1)
+    (lan3)--(R3)--(S2)--(H2);
+  \foreach \id in {R1,R2,R3,R4} \pic at (\id) {router=\id};
+  \foreach \id in {S1,S2} \pic at (\id) {switch};
+  \foreach \id in {H1,H2} \pic at (\id) {pc};
+  \pic at (dns) {server}; \pic at (net) {network=Internet};
+  \foreach \i in {1,2,3} \pic at (lan\i) {network=局域网\i};
+  \node[label,right] at (8.92,9.39) {H1};
+  \node[addr,right] at (9.53,9.39) {201.11.2.3/29};
+  \node[label,below] at (8.4,7.45) {S1};
+  \node[label,right] at (12.68,1.65) {S2};
+  \node[label,right] at (12.68,.51) {H2};
+  \node[addr,right] at (13.31,.51) {201.11.1.33/27};
+  \node[label,below] at (1.08,2.74) {DNS};
+  \node[addr,below] at (1.32,2.34) {201.11.5.118/30};
+  \xlabelat{3.34}{7.85}{E1}
+  \xiface{6.50}{7.85}{E2}{201.11.2.1/29}
+  \xiface{10.33}{7.85}{E1}{201.11.2.2/29}
+  \xlabelat{13.60}{7.85}{E2}
+  \node[addr,left] at (4.60,6.80) {E3\enspace 201.11.3.1/30};
+  \node[addr,left] at (4.60,4.21) {E1\enspace 201.11.3.2/30};
+  \node[addr,right] at (12.20,6.80) {E3\enspace 201.11.3.5/30};
+  \node[addr,right] at (12.20,4.21) {E1\enspace 201.11.3.6/30};
+  \path (R4)--(R2)
+    node[pos=.39,anchor=south east,addr] {E2\enspace 201.11.3.13/30}
+    node[pos=.72,anchor=south east,addr] {E4\enspace 201.11.3.14/30};
+  \xiface{2.86}{3.18}{E5}{201.11.5.117/30}
+  \xiface{6.57}{3.18}{E3}{201.11.3.9/30}
+  \xiface{10.18}{3.18}{E4}{201.11.3.10/30}
+  \xlabelat{13.60}{3.18}{E2}
+  \node[port,left] at (4.59,2.10) {E4};
+  \node[addr,right] at (12.20,2.44) {E3\enspace 201.11.1.34/27};
+\end{tikzpicture}
+\begin{tikzpicture}
+  \path[use as bounding box] (0,0) rectangle (17,9.86);
+  \coordinate (net) at (4.60,9.26); \coordinate (R) at (4.60,7.47);
+  \coordinate (S1) at (4.60,5.51); \coordinate (S2) at (11.33,5.51);
+  \coordinate (hub1) at (4.60,3.33); \coordinate (hub2) at (11.33,3.33);
+  \coordinate (H1) at (1.39,5.51); \coordinate (dhcp) at (15.37,5.51);
+  \coordinate (H2) at (2.66,1.91); \coordinate (H3) at (6.54,1.91);
+  \coordinate (H4) at (9.39,1.91); \coordinate (H5) at (13.27,1.91);
+  \draw[wire] (net)--(R)--(S1)--(S2)--(dhcp) (H1)--(S1)--(hub1)
+    (S2)--(hub2) (H2)--(hub1)--(H3) (H4)--(hub2)--(H5);
+  \pic at (net) {network=Internet}; \pic at (R) {router=R};
+  \foreach \id in {S1,S2} \pic at (\id) {switch};
+  \foreach \id in {hub1,hub2} \pic at (\id) {hub};
+  \foreach \id in {H1,H2,H3,H4,H5} \pic at (\id) {pc};
+  \pic at (dhcp) {server};
+  \node[addr,right] at (4.67,8.46) {E1\enspace 203.0.113.1/30};
+  \node[addr,right] at (4.67,6.56) {E2\enspace 192.168.1.1/24};
+  \node[label,above left] at (4.32,5.86) {S1};
+  \node[label,above] at (11.33,5.89) {S2};
+  \xlabelat{3.72}{5.51}{S1}
+  \xlabelat{5.55}{5.51}{S2}
+  \xlabelat{10.40}{5.51}{S1}
+  \xlabelat{12.29}{5.51}{S2}
+  \foreach \x in {4.60,11.33}
+    \node[port,right] at (\x,4.74) {S3};
+  \node[label,left] at (3.99,3.41) {Hub1};
+  \node[label,right] at (11.91,3.41) {Hub2};
+  \node[label,above] at (1.39,5.95) {H1};
+  \node[addr,below] at (1.39,5.04) {12-12-12-12-12-12};
+  \node[label,above] at (15.37,6.01) {DHCP Server};
+  \node[addr,below,align=center] at (15.37,5.03)
+     {192.168.1.100/24\\62-62-62-62-62-62};
+  \foreach \host/\ip/\mac in {H2/12/22,H3/13/32,H4/14/42,H5/15/52}{
+    \node[label,below] at ($( \host )+(0,-.39)$) {\host};
+    \node[addr,below,align=center] at ($( \host )+(0,-.78)$)
+      {192.168.1.\ip/24\\\mac-\mac-\mac-\mac-\mac-\mac};
+  }
+\end{tikzpicture}
+\end{document}
+

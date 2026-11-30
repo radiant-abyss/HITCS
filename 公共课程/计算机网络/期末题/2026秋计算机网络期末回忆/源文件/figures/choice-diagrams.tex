@@ -1,0 +1,203 @@
+\documentclass[tikz,border=0pt,multi=tikzpicture]{standalone}
+\usepackage[UTF8,fontset=windows]{ctex}
+\setmainfont{Times New Roman}
+\usetikzlibrary{arrows.meta,calc,shapes.geometric}
+\tikzset{
+  ink/.style={draw=black,line join=round,line cap=round,line width=.65pt},
+  port/.style={font=\fontsize{9}{10}\selectfont,inner sep=1.8pt},
+  label/.style={font=\bfseries\fontsize{10.2}{11.2}\selectfont,inner sep=1.7pt},
+  addr/.style={font=\fontsize{9.2}{10.3}\selectfont,inner sep=1.8pt},
+  pics/router/.style args={#1}{code={
+    \path[ink,fill=black!9] (-.49,.10) -- (-.49,-.15)
+      .. controls (-.46,-.39) and (.44,-.39) .. (.49,-.15)
+      -- (.49,.10) -- cycle;
+    \draw[ink,fill=black!15] (0,.10) ellipse [x radius=.49,y radius=.21];
+    \begin{scope}[shift={(0,.10)},x=1cm,y=.51cm]
+      \foreach \angle in {35,215}
+        \draw[black,line width=1pt,-{Latex[length=3pt,width=3.2pt]}]
+          (\angle:.055) -- (\angle:.37);
+      \foreach \angle in {145,325}
+        \draw[black,line width=1pt,-{Latex[length=3pt,width=3.2pt]}]
+          (\angle:.37) -- (\angle:.055);
+    \end{scope}
+    \node[font=\bfseries\fontsize{7.2}{8}\selectfont,inner sep=0pt]
+       at (0,-.208) {#1};
+  }},
+  pics/switch/.style={code={
+    \path[ink,fill=black!22] (-.48,.08) -- (.02,-.14) -- (.49,.10)
+      -- (.49,-.13) -- (.02,-.37) -- (-.48,-.15) -- cycle;
+    \path[ink,fill=black!8] (-.48,.08) -- (-.02,.32) -- (.49,.10) -- (.02,-.14) -- cycle;
+    \draw[ink] (.02,-.14) -- (.02,-.37);
+    \begin{scope}[cm={.82,-.36,.75,.40,(0,.095)}]
+      \foreach \y in {-.10,.12}
+        \draw[-{Latex[length=2.4pt,width=2.6pt]},line width=.68pt] (-.23,\y) -- (.24,\y);
+      \draw[-{Latex[length=2.4pt,width=2.6pt]},line width=.68pt] (.23,.015) -- (-.23,.015);
+    \end{scope}
+  }},
+  pics/pc/.style={code={
+    % 显示器、机座、键盘，沿用历年题中台式终端的画法。
+    \path[ink,fill=black!14] (-.35,-.15) -- (-.14,-.04) -- (.39,-.12)
+      -- (.18,-.24) -- cycle;
+    \path[ink,fill=black!24] (-.35,-.15) -- (.18,-.24) -- (.18,-.32)
+      -- (-.35,-.23) -- cycle;
+    \path[ink,fill=black!34] (.18,-.24) -- (.39,-.12) -- (.39,-.20) -- (.18,-.32) -- cycle;
+    \path[ink,fill=black!13] (-.26,.31) -- (-.07,.40) -- (.29,.33)
+      -- (.12,.24) -- cycle;
+    \path[ink,fill=black!27] (.12,.24) -- (.29,.33) -- (.28,-.06)
+      -- (.12,-.15) -- cycle;
+    \path[ink,fill=black!8] (-.26,.31) -- (.12,.24) -- (.12,-.15)
+      -- (-.26,-.08) -- cycle;
+    \path[draw=black,line width=.44pt,fill=white] (-.217,.25) -- (.075,.197)
+      -- (.075,-.073) -- (-.217,-.02) -- cycle;
+    \path[ink,fill=black!12] (-.42,-.28) -- (-.33,-.21) -- (.05,-.28)
+      -- (-.04,-.365) -- cycle;
+    \foreach \x in {-.31,-.24,-.17,-.10}
+      \draw[line width=.3pt] (\x,-.263) -- ++(-.035,-.031);
+  }},
+  pics/server/.style={code={
+    \path[ink,fill=black!12] (-.28,.35) -- (-.08,.48) -- (.30,.36) -- (.09,.23) -- cycle;
+    \path[ink,fill=black!24] (.09,.23) -- (.30,.36) -- (.30,-.28) -- (.09,-.41) -- cycle;
+    \path[ink,fill=black!6] (-.28,.35) -- (.09,.23) -- (.09,-.41) -- (-.28,-.29) -- cycle;
+    \foreach \y in {.21,.125}
+      \draw[line width=.75pt] (-.22,\y) -- (.025,\y-.078);
+    \fill (-.17,-.175) circle[radius=.022];
+  }},
+}
+% 选择题配图，按本卷题干绘制。页序与调用处的选择题题号对应。
+\tikzset{line/.style={line width=.65pt},go/.style={line,-{Stealth[length=2mm]}},
+ device/.style={font=\small\bfseries,inner sep=1.3pt},
+ note/.style={font=\small,inner sep=2pt},tinylabel/.style={font=\footnotesize,inner sep=1.4pt}}
+\newcommand{\framearea}[2]{\path[use as bounding box] (0,#1) rectangle (14,#2);}
+\newcommand{\dev}[4]{\pic at (#1,#2) {#3};\node[device,below] at (#1,#2-.44) {#4};}
+\newcommand{\wirearrow}[4]{\draw[go] (#1,#3)--node[above,note]{#4}(#2,#3);}
+\begin{document}
+% 1. 四段链路；初始排队数标在各自发送端。
+\begin{tikzpicture}
+\framearea{-1.28}{.70}
+\dev{.9}{0}{pc}{源主机}\dev{13.1}{0}{pc}{目的主机}
+\foreach \x/\name in {3.95/R1,7/R2,10.05/R3} {\dev{\x}{0}{router={}}{\name}}
+\foreach \a/\b/\rate in {1.40/3.42/2,4.48/6.47/1,7.53/9.52/4,10.58/12.60/2}
+  {\wirearrow{\a}{\b}{0}{\rate\ Mb/s}}
+\foreach \x/\n in {.9/1,3.95/3,7/2,10.05/0}
+  \node[tinylabel] at (\x,-1.03) {已排 \n\ 个};
+\end{tikzpicture}
+% 3. 显示分发源及对等节点之间可以转发的关系，无固定分发树。
+\begin{tikzpicture}
+\framearea{-1.28}{.85}
+\dev{1.40}{0}{server}{文件源}
+\node[tinylabel] at (1.4,-1.04) {上行 20 Mb/s};
+\draw[go] (1.9,0)--node[above,note]{25 MB}(4.47,0);
+\dev{5}{0}{pc}{客户 1} \dev{8.20}{0}{pc}{客户 2}
+\dev{12.50}{0}{pc}{客户 20}
+\draw[line,<->,>=Stealth] (5.52,0)--(7.68,0);
+\draw[line,<->,>=Stealth] (8.72,0)--(10.10,0);
+\node at (10.60,0) {$\cdots$};
+\draw[line,<->,>=Stealth] (11.10,0)--(11.98,0);
+\node[tinylabel] at (8.7,-1.04) {每个客户：上行 1 Mb/s，下载 10 Mb/s};
+\end{tikzpicture}
+% 5. 通告的传播方向与路由所指的目的网络。
+\begin{tikzpicture}
+\framearea{-.92}{.66}
+\dev{2.45}{0}{router={}}{本路由器}
+\dev{8.05}{0}{router={}}{邻居路由器}
+\draw[go] (7.52,0)--node[above,note]{RIP 通告 $\langle N,16\rangle$}(2.98,0);
+\node[draw,ellipse,inner xsep=6pt,note] (N) at (12.2,0) {网络 \(N\)};
+\draw[densely dashed,line] (8.59,0)--node[above,tinylabel]{可达性待判断}(N.west);
+\end{tikzpicture}
+% 6. 内网口的 MAC 标在端口附近，避免误指外网口。
+\begin{tikzpicture}
+\framearea{-.97}{.88}
+\dev{.8}{0}{pc}{主机 H} \dev{4.65}{0}{router={}}{R1}
+\dev{9.23}{0}{router={}}{R2} \dev{13.15}{0}{server}{服务器 S}
+\draw[line] (1.28,0)--(4.14,0) (5.16,0)--(8.72,0) (9.74,0)--(12.8,0);
+\foreach \x/\m in {1.47/h,3.91/a,10.00/b,12.55/s}
+  \node[note,above] at (\x,0) {\(\m\)};
+\node[tinylabel,above] at (4.65,.37) {源 NAT};
+\node[tinylabel,above] at (9.23,.37) {TCP 端口映射};
+\end{tikzpicture}
+% 7. 共用介质及两端距离。
+\begin{tikzpicture}
+\framearea{-.9}{.75}
+\dev{2.0}{0}{pc}{站点 A} \dev{12.0}{0}{pc}{站点 B}
+\draw[line] (2.42,0)--(11.59,0);
+\node[note,above] at (7,0) {半双工以太网 \quad 100 Mb/s};
+\draw[<->,>=Stealth,line] (2.62,-.42)--node[fill=white,tinylabel]{800 m}(11.38,-.42);
+\end{tikzpicture}
+% 11. 只示出题面能确定的时间段，预留后续交换。
+\begin{tikzpicture}
+\framearea{-.90}{.64}
+\foreach \a/\b/\name in {1/4.8/DIFS,4.8/6.15/时隙,6.15/7.50/时隙,7.50/8.85/时隙}{
+  \draw[line,fill=black!3] (\a,-.20) rectangle (\b,.28);
+  \node[tinylabel] at ({(\a+\b)/2},.04) {\name};
+}
+\node[note] at (2.9,-.50) {34 $\mu$s};
+\node[note] at (6.83,-.50) {退避计数为 3，每时隙 9 $\mu$s};
+\draw[go,dashed] (8.85,.04)--node[above,note]{后续帧交换}(13.06,.04);
+\end{tikzpicture}
+% 13. 给定长度和序号与未知 ACK。
+\begin{tikzpicture}
+\framearea{-1.68}{.63}
+\draw[line] (3.15,.14)--(3.15,-1.60) (10.85,.14)--(10.85,-1.60);
+\node[device,above] at (3.15,.13) {甲};\node[device,above] at (10.85,.13) {乙};
+\draw[go] (3.15,.09)--node[pos=.5,fill=white,tinylabel]{序号 200，数据 300 B}(10.85,-.31);
+\draw[go] (3.15,-.46)--node[pos=.5,fill=white,tinylabel]{数据 500 B}(10.85,-.86);
+\draw[go] (10.85,-1.00)--node[pos=.5,fill=white,tinylabel]{累计确认号？}(3.15,-1.41);
+\end{tikzpicture}
+% 14. 码片按到达顺序排成三组；保留全部待解比特。
+\begin{tikzpicture}
+\framearea{-.43}{.78}
+\foreach \start/\vals/\tag in {.45/{2,0,2,0}/1,4.95/{0,-2,0,-2}/2,9.45/{0,2,0,2}/3}{
+ \node[note] at (\start+2,.51) {第 \tag\ 组码片};
+ \foreach \v [count=\i from 0] in \vals {
+   \draw[line] (\start+\i,-.25) rectangle ++(1,.49);
+   \node[note] at (\start+\i+.5,0) {\v};
+ }
+}
+\end{tikzpicture}
+% 15. HTML 解析后才知道三个被引用对象。
+\begin{tikzpicture}
+\framearea{-1.03}{.65}
+\node[draw,note,inner sep=4pt] (html) at (2.0,0) {HTML 文件};
+\draw[go] (html.east)--node[above,tinylabel]{解析}(5.0,0);
+\draw[line] (5.0,0)--(11.8,0);
+\foreach \x/\id in {5.0/1,8.4/2,11.8/3}{
+ \node[draw,note] (img\id) at (\x,-.68) {图像 \id};
+ \draw[go] (\x,0)--(img\id.north);
+}
+\end{tikzpicture}
+% 18. 两台主机和默认网关接至同一二层交换机。
+\begin{tikzpicture}
+\framearea{-1.20}{1.05}
+\dev{1.6}{0}{pc}{H4} \dev{12.4}{0}{pc}{H1}
+\pic at (7,0) {switch};\node[device,below] at (7,-.41) {二层交换机};
+\pic at (10.1,.63) {router=R};
+\draw[line] (2.06,0)--(6.48,0) (7.52,0)--(11.96,0)
+  (7,.34)--(7,.63)--(9.59,.63);
+\node[tinylabel,right] at (10.64,.64) {192.168.3.254};
+\node[tinylabel] at (1.6,-1.00) {192.168.3.252/25};
+\node[tinylabel] at (12.4,-1.00) {192.168.3.2/25};
+\end{tikzpicture}
+% 22. 分片前的数据报及受 MTU 限制的出口链路。
+\begin{tikzpicture}
+\framearea{-.95}{.74}
+\draw[line,fill=black!8] (.5,-.13) rectangle (2.45,.34);
+\draw[line] (2.45,-.13) rectangle (5.18,.34);
+\node[tinylabel] at (1.475,.10) {首部 20 B};
+\node[tinylabel] at (3.815,.10) {数据};
+\node[note] at (2.84,-.42) {总长度 1580 B};
+\draw[go] (5.3,.11)--(6.52,.11);
+\dev{7.1}{.11}{router={}}{路由器}
+\draw[go] (7.66,.11)--node[above,note]{MTU 为 800 B}(12.93,.11);
+\node[tinylabel,below] at (10.30,.06) {第二个分片：总长度？\quad MF？};
+\end{tikzpicture}
+% 24. 最快正常关闭时的 FIN/ACK 交换；不填写关闭时刻。
+\begin{tikzpicture}
+\framearea{-1.90}{.63}
+\draw[line] (3.15,.13)--(3.15,-1.80) (10.85,.13)--(10.85,-1.80);
+\node[device,above] at (3.15,.13) {客户 C}; \node[device,above] at (10.85,.13) {服务器 S};
+\draw[go] (3.15,.05)--node[pos=.5,fill=white,tinylabel]{FIN}(10.85,-.44);
+\draw[go] (10.85,-.48)--node[pos=.5,fill=white,tinylabel]{FIN、ACK}(3.15,-.98);
+\draw[go] (3.15,-1.03)--node[pos=.5,fill=white,tinylabel]{ACK}(10.85,-1.53);
+\node[tinylabel,left] at (3.10,.05) {\(t=0\)};
+\end{tikzpicture}
+\end{document}
