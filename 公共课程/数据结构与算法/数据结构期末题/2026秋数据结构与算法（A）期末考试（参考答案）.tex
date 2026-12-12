@@ -1,0 +1,223 @@
+\documentclass[zihao=-4,a4paper,fontset=windows]{ctexart}
+% ---------- 版心：左侧留出密封线位置 ----------
+\usepackage[a4paper,left=4.85cm,right=0.95cm,top=2.3cm,bottom=2.4cm,headsep=0.4cm,footskip=0.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+% ---------- 字体：Times New Roman + 宋体/黑体，与 HIT 试卷一致 ----------
+\setmainfont{Times New Roman}
+\usepackage{newtxmath}
+% 指定数学直立字母和数字的字体，正文仍由 fontspec 使用 Times New Roman。
+\SetSymbolFont{operators}{normal}{OT1}{ntxtlf}{m}{n}
+\SetSymbolFont{operators}{bold}{OT1}{ntxtlf}{b}{n}
+\usepackage{bm}
+\setCJKmainfont[AutoFakeBold=2.5]{SimSun}
+\setCJKsansfont{SimHei}
+\newCJKfontfamily\stliti{STLiti}
+\linespread{1.08}\selectfont
+
+\usepackage{enumitem}
+\usepackage{booktabs,array,multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+% ---------- 页眉页脚 ----------
+\newcommand{\coursename}{数据结构与算法（A）参考答案}
+\newcommand{\pagefoot}{\zihao{5}\textbf{第\thepage 页（共\pageref{LastPage}页）}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\zihao{-5}\coursename}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.6pt}
+\fancyfoot[R]{\pagefoot}
+\fancyfootoffset[L]{2.35cm}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.6pt}\fancyfoot[R]{\pagefoot}\fancyfootoffset[L]{2.35cm}}
+
+% ---------- 常用命令 ----------
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate,1]{leftmargin=2.2em}
+% 选择题选项：\opts 两列排布（短选项），\optss 每项一行（长选项）
+\newcommand{\opts}[4]{\par\nopagebreak\noindent\hspace*{1.5em}%
+  \begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}A. #1 & B. #2\\ C. #3 & D. #4\end{tabular}\par}
+\newcommand{\optss}[4]{\par\nopagebreak\noindent\hspace*{1.5em}%
+  \begin{tabular}{@{}p{0.92\linewidth}@{}}A. #1\\ B. #2\\ C. #3\\ D. #4\end{tabular}\par}
+\newcommand{\blank}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\judge}{（\hspace{1.5em}）}
+\newcommand{\pts}[1]{（#1分）}
+\newcommand{\sect}[1]{\par\needspace{5\baselineskip}\medskip\noindent{\zihao{4}\heiti #1}\par\smallskip}
+\newcommand{\ans}[1]{\textbf{#1}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\pending}[1]{{\zihao{5}［#1］}}
+\newcommand{\recallnote}[1]{\par\nopagebreak\noindent\pending{#1}\par}
+\newcommand{\problem}[1]{\par\addvspace{\medskipamount}\needspace{4\baselineskip}\noindent\textbf{#1}\par\nopagebreak}
+
+
+\begin{document}
+\thispagestyle{firstpage}
+
+\begin{center}
+  {\zihao{-2}\heiti 哈尔滨工业大学 2026 年秋季学期\par}
+  \vspace{0.45em}
+  {\zihao{2}\heiti 数据结构与算法（A）\hspace{0.45em}参考答案\par}
+  \vspace{0.35em}
+  {\zihao{5}整合回忆版配套答案}
+\end{center}
+\noindent{\zihao{5}本稿按整合试卷正文的题设解答。两份回忆中互有出入的参数，见试卷卷末对照。}
+
+\sect{一、单项选择题（每小题 1 分，共 5 分）}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{C。} 设 \(m=\lfloor\sqrt n\rfloor\)，语句 \verb|count++| 共执行
+\(\sum_{k=1}^{m}k=m(m+1)/2=\Theta(n)\) 次。
+\item \textbf{A。} 先序确定根为 \(a\)。中序把左右子树分成 \(b\) 和 \(d,c,e\)，右子树以 \(c\) 为根，左孩子为 \(d\)，右孩子为 \(e\)。后序为 \(b,d,e,c,a\)。
+\item \textbf{C。} 每次由主程序对一个未访问顶点发起 DFS，恰好访问一个此前尚未访问的连通分量，因此有 4 个分量。
+\item \textbf{B。} 有向图存在包含全部顶点的拓扑序列，当且仅当该图无环。
+\item \textbf{B。} 增量 4 的各组分别为 \((20,21,25)\)、\((1,8)\)、\((4,9)\)、\((10,13)\)，均有序。增量 3、5、6 分别有 \(20>10\)、\(20>8\)、\(20>9\) 的组内逆序。
+\end{enumerate}
+
+\sect{二、填空题（每空 2 分，共 10 分）}
+\begin{enumerate}[label=\arabic*.,start=6]
+\item \textbf{4 种。} 当 \(a_1=1\) 或 \(2\) 时，\(a_3\) 可取 \(3,5,6\)；当 \(a_1=3\) 时，可取 \(2,5,6\)；当 \(a_1=5\) 时，可取 \(3,6\)。若 \(a_1=4\) 则不能再次出栈 4，若 \(a_1=6\) 则其次只能出栈 5。因此并集为 \(\{2,3,5,6\}\)。
+\item \(\boldsymbol{n+1}\)\textbf{ 个。} \(2n\) 个孩子指针域中，有 \(n-1\) 个用于树边，剩下 \(n+1\) 个用于线索。若采用无头结点实现且只数实际指向非空前驱或后继的线索，则两端的空指针不计。
+\item \textbf{12 个。} 设 \(N(h)\) 为高度 \(h\) 的最少结点数。由 \(N(0)=0,N(1)=1\) 及 \(N(h)=1+N(h-1)+N(h-2)\)，得 \(N(5)=12\)。
+\item \(\boldsymbol{905,208,312,431,640,276,187}\)。
+\par 第 1 趟按个位，序列为 \(640,431,312,905,276,187,208\)。
+第 2 趟按十位稳定分配并收集，得到所求序列。
+\item \(\boldsymbol{d,f,e}\)。按图中方向，从 \(a\) 依次确定 \(b(2),c(4),d(5),f(7),e(9)\)。确定 \(c\) 时 \(e\) 的暂定距离为 10，确定 \(d\) 时将其改为 9，并得到 \(f\) 的距离 7。
+\end{enumerate}
+
+\clearpage
+\sect{三、简答题（共 25 分）}
+
+\problem{11. 哈夫曼树与编码（5 分）}
+每次合并两个最小权值，合并顺序可取 \(5+7=12\)、\(10+12=22\)、\(12+16=28\)、\(20+22=42\)、\(28+42=70\)。这次在两个权值为 12 的结点中，先选字符 \(d\) 与 \(c\) 合并。下图左分支为 0，右分支为 1。
+\begin{center}
+\begin{tikzpicture}[treeval/.style={circle,draw,minimum size=6.8mm,inner sep=1pt,font=\small},
+  bit/.style={font=\small,inner sep=1pt}]
+  \node[treeval] (root) at (0,0) {70};
+  \node[treeval] (n3) at (-2.6,-0.85) {28};
+  \node[treeval] (n4) at (2.6,-0.85) {42};
+  \node[treeval] (n1) at (-3.6,-1.7) {12};
+  \node[treeval] (e) at (-1.6,-1.7) {\(e:16\)};
+  \node[treeval] (f) at (1.6,-1.7) {\(f:20\)};
+  \node[treeval] (n2) at (3.6,-1.7) {22};
+  \node[treeval] (a) at (-4.4,-2.55) {\(a:5\)};
+  \node[treeval] (b) at (-2.8,-2.55) {\(b:7\)};
+  \node[treeval] (c) at (2.8,-2.55) {\(c:10\)};
+  \node[treeval] (d) at (4.4,-2.55) {\(d:12\)};
+  \foreach \u/\l/\r in {root/n3/n4,n3/n1/e,n4/f/n2,n1/a/b,n2/c/d}{
+    \draw (\u) -- node[bit,above left] {0} (\l);
+    \draw (\u) -- node[bit,above right] {1} (\r);
+  }
+\end{tikzpicture}
+\end{center}
+编码为 \(a:000,\ b:001,\ c:110,\ d:111,\ e:01,\ f:10\)。等权结点的处理或左右分支互换会改变编码。
+\[
+  \mathrm{WPL}=3(5+7+10+12)+2(16+20)=\boxed{174}.
+\]
+
+\problem{12. 最小生成树与 Kruskal 算法（10 分）}
+\begin{enumerate}[label=(\arabic*)]
+\item 将边按权值从小到大排序，只加入连接不同连通分量的边，用并查集维护分量。题目直接给出边表，图也较稀疏，适合使用 Kruskal 算法。
+\item 依次选 \(CF(2),EF(3),AB(4),DE(5)\)，跳过成环的 \(CE(6)\)，选 \(BE(7)\)，跳过成环的 \(AC(8),BD(9)\)，再选 \(DG(10)\)。此时已选出 6 条边。
+\item 管道总长度为 \(2+3+4+5+7+10=\boxed{31}\)。
+\item 唯一。该图连通，且所有边的权值互不相同。
+\end{enumerate}
+
+\problem{13. 4 阶 B 树及其应用（10 分）}
+非根结点含 1 至 3 个关键字。下面采用溢出时提升 4 个关键字中的第 2 个这一分裂约定。
+\begin{enumerate}[label=(\arabic*)]
+\item 插入完成后的 B 树如下。
+\begin{center}
+\begin{tikzpicture}[ks/.style={draw,minimum height=5.3mm,inner xsep=3pt,font=\small}]
+  \node[ks] (rt) at (0,0) {40};
+  \node[ks] (pl) at (-2.8,-0.8) {15};
+  \node[ks] (pr) at (2.4,-0.8) {55, 70};
+  \node[ks] (ll) at (-4.3,-1.6) {3, 5, 10};
+  \node[ks] (lr) at (-1.55,-1.6) {20, 25, 30};
+  \node[ks] (rl) at (0.55,-1.6) {45};
+  \node[ks] (rm) at (2.35,-1.6) {60};
+  \node[ks] (rr) at (4.45,-1.6) {80, 85};
+  \foreach \p/\c in {rt/pl,rt/pr,pl/ll,pl/lr,pr/rl,pr/rm,pr/rr}
+    \draw (\p.south) -- (\c.north);
+\end{tikzpicture}
+\end{center}
+\item 删除 \(45\) 后，该叶结点为空，发生下溢。相邻右兄弟只有 \(60\)，不能借用。将父结点中的 \(55\) 下移，与该兄弟合并为 \([55,60]\)。父结点保留 \(70\)，无须继续调整。
+\begin{center}
+\begin{tikzpicture}[ks/.style={draw,minimum height=5.3mm,inner xsep=3pt,font=\small}]
+  \node[ks] (rt) at (0,0) {40};
+  \node[ks] (pl) at (-2.9,-0.8) {15};
+  \node[ks] (pr) at (2.9,-0.8) {70};
+  \node[ks] (ll) at (-4.3,-1.6) {3, 5, 10};
+  \node[ks] (lr) at (-1.55,-1.6) {20, 25, 30};
+  \node[ks] (rl) at (1.55,-1.6) {55, 60};
+  \node[ks] (rr) at (4.3,-1.6) {80, 85};
+  \foreach \p/\c in {rt/pl,rt/pr,pl/ll,pl/lr,pr/rl,pr/rr}
+    \draw (\p.south) -- (\c.north);
+\end{tikzpicture}
+\end{center}
+\item B 树的一个结点可按磁盘页组织，同一次读页能读取多个关键字。较大的分支数和高度平衡性质使树较矮，查找通常需要更少的随机磁盘 I/O。普通二叉排序树在输入有序时还可能退化为链。
+\end{enumerate}
+
+\clearpage
+\sect{四、算法设计题（每小题 10 分，共 30 分）}
+
+\problem{14. 利用哈希表比较两个多重集合}
+用哈希表 \(\mathrm{cnt}\) 存储「SKU \(\to\) 剩余出现次数」。先统计 \(A\)，再用 \(B\) 抵消计数。由于两数组等长，只要 \(B\) 的每次抵消都成功，全部计数最终都归零。
+\begin{verbatim}
+sameMultiset(A, B):
+    cnt = empty hash table
+    for x in A:
+        cnt[x] = cnt.get(x, 0) + 1
+    for x in B:
+        if cnt.get(x, 0) == 0:
+            return false           // x is missing or overrepresented
+        cnt[x] = cnt[x] - 1
+    return true
+\end{verbatim}
+哈希操作的平均时间为 \(O(1)\) 时，算法期望时间为 \(O(n)\)，辅助空间为 \(O(n)\)。若哈希冲突全部落入同一桶，普通拉链哈希表的最坏时间可达 \(O(n^2)\)。
+
+\problem{15. 用单调栈构建峰值树}
+树结点包含值和左右孩子指针。栈自底向上维护当前树的一条右链，结点值严格递减。扫描到新结点时，弹出的最后一个结点作为它的左孩子；若栈仍非空，则将新结点接为栈顶的右孩子。
+\begin{verbatim}
+buildPeakTree(A):
+    S = empty stack; root = null
+    for x in A:
+        u = Node(x, left=null, right=null)
+        last = null
+        while not S.empty() and S.top().value < x:
+            last = S.pop()
+        u.left = last              // root of detached suffix
+        if S.empty():
+            root = u
+        else:
+            S.top().right = u     // nearest greater node on the left
+        S.push(u)
+    return root
+\end{verbatim}
+每个结点入栈一次、至多出栈一次，最好和最坏的总时间均为 \(\Theta(n)\)。辅助栈最好为 \(\Theta(1)\)（递增数组），最坏为 \(\Theta(n)\)（递减数组）；计入输出树，两种情况下空间均为 \(\Theta(n)\)。
+
+\problem{16. 按拓扑顺序重新编号}
+采用邻接表、入度数组和队列实施 Kahn 拓扑排序。按出队顺序分配新编号；顶点只有在它的所有入边被处理后才可出队。
+\begin{verbatim}
+renumber(G):
+    indeg = indegrees computed from the adjacency lists
+    Q = all vertices with indeg[u] == 0
+    nextId = 1
+    while not Q.empty():
+        u = Q.pop_front()
+        newId[u] = nextId; nextId = nextId + 1
+        for v in G.outNeighbors(u):
+            indeg[v] = indeg[v] - 1
+            if indeg[v] == 0: Q.push_back(v)
+    return newId
+\end{verbatim}
+对每条边 \(u\to v\)，\(u\) 必先于 \(v\) 编号，因此边只会出现在邻接矩阵的主对角线上方。时间复杂度是 \(O(|V|+|E|)\)，辅助空间是 \(O(|V|)\)；若计入邻接表，空间为 \(O(|V|+|E|)\)。
+
+\end{document}
