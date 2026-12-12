@@ -1,0 +1,250 @@
+\documentclass[zihao=-4,a4paper,fontset=windows]{ctexart}
+% ---------- 版心：左侧留出密封线位置 ----------
+\usepackage[a4paper,left=4.85cm,right=0.95cm,top=2.3cm,bottom=2.4cm,headsep=0.4cm,footskip=0.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+% ---------- 字体：Times New Roman + 宋体/黑体，与 HIT 试卷一致 ----------
+\setmainfont{Times New Roman}
+\usepackage{newtxmath}
+% 指定数学直立字母和数字的字体，正文仍由 fontspec 使用 Times New Roman。
+\SetSymbolFont{operators}{normal}{OT1}{ntxtlf}{m}{n}
+\SetSymbolFont{operators}{bold}{OT1}{ntxtlf}{b}{n}
+\usepackage{bm}
+\setCJKmainfont[AutoFakeBold=2.5]{SimSun}
+\setCJKsansfont{SimHei}
+\newCJKfontfamily\stliti{STLiti}
+\linespread{1.08}\selectfont
+
+\usepackage{enumitem}
+\usepackage{booktabs,array,multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{needspace}
+
+% ---------- 页眉页脚 ----------
+\newcommand{\coursename}{数据结构与算法（A）}
+\newcommand{\pagefoot}{\zihao{5}\textbf{第\thepage 页（共\pageref{LastPage}页）}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\zihao{-5}\coursename}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.6pt}
+\fancyfoot[R]{\pagefoot}
+\fancyfootoffset[L]{2.35cm}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.6pt}\fancyfoot[R]{\pagefoot}\fancyfootoffset[L]{2.35cm}}
+
+% ---------- 常用命令 ----------
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate,1]{leftmargin=2.2em}
+% 选择题选项：\opts 两列排布（短选项），\optss 每项一行（长选项）
+\newcommand{\opts}[4]{\par\nopagebreak\noindent\hspace*{1.5em}%
+  \begin{tabular}{@{}p{0.45\linewidth}p{0.45\linewidth}@{}}A. #1 & B. #2\\ C. #3 & D. #4\end{tabular}\par}
+\newcommand{\optss}[4]{\par\nopagebreak\noindent\hspace*{1.5em}%
+  \begin{tabular}{@{}p{0.92\linewidth}@{}}A. #1\\ B. #2\\ C. #3\\ D. #4\end{tabular}\par}
+\newcommand{\blank}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\judge}{（\hspace{1.5em}）}
+\newcommand{\pts}[1]{（#1分）}
+\newcommand{\sect}[1]{\par\needspace{5\baselineskip}\medskip\noindent{\zihao{4}\heiti #1}\par\smallskip}
+\newcommand{\ans}[1]{\textbf{#1}}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\pending}[1]{{\zihao{5}［#1］}}
+\newcommand{\recallnote}[1]{\par\nopagebreak\noindent\pending{#1}\par}
+\newcommand{\problem}[1]{\par\addvspace{\medskipamount}\needspace{4\baselineskip}\noindent\textbf{#1}\par\nopagebreak}
+
+\begin{document}
+
+\thispagestyle{firstpage}
+% ===== 卷头：仿哈工大试卷，按页面绝对坐标定位（单位 cm，原点为页面左上角，y 向下） =====
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1cm,y=-1cm,shift={(current page.north west)}]
+  % 主管领导审核签字栏
+  \draw[line width=0.6pt] (3.6,1.6) rectangle (4.8,8.3);
+  \draw[line width=0.6pt] (3.6,4.2) -- (4.8,4.2);
+  \node[align=center,font=\zihao{-4}\songti,inner sep=0pt] at (4.2,2.9)
+    {主管\\[-2pt]领导\\[-2pt]审核\\[-2pt]签字};
+  % 标题
+  \node[font=\zihao{-2}\heiti] at (11.6,1.95) {哈尔滨工业大学 2026 年秋季学期};
+  \node[font=\zihao{2}\heiti] at (12.6,3.35) {数据结构与算法（A）\hspace{0.45em}试题（整合回忆版）};
+  % 题号 / 得分 / 阅卷人（3 行，10 列）
+  \def\xs{5.2,6.65,8.14,9.63,11.12,12.61,14.10,15.59,17.08,18.57,20.05}
+  \foreach \y in {4.90,5.98,7.06,8.14} \draw[line width=0.5pt] (5.2,\y) -- (20.05,\y);
+  \foreach \x in \xs \draw[line width=0.5pt] (\x,4.90) -- (\x,8.14);
+  \foreach \t/\xa/\xb in {题号/5.2/6.65,一/6.65/8.14,二/8.14/9.63,
+      三.1/9.63/11.12,三.2/11.12/12.61,三.3/12.61/14.10,
+      四.1/14.10/15.59,四.2/15.59/17.08,四.3/17.08/18.57,总分/18.57/20.05}
+    \node[font=\zihao{-4}\heiti] at ({(\xa+\xb)/2},5.44) {\t};
+  \node[font=\zihao{-4}\heiti] at (5.925,6.52) {得分};
+  \node[font=\zihao{-4}\heiti] at (5.925,7.60) {阅卷人};
+  % 片纸鉴心 诚信不败
+  \node[font=\fontsize{26pt}{30pt}\selectfont\stliti] at (11.6,9.05) {片纸鉴心\hspace{0.6em}诚信不败};
+  \draw[line width=0.6pt] (2.5,9.75) -- (3.3,9.75);
+  \draw[line width=0.6pt] (4.6,9.75) -- (20.05,9.75);
+  % 密封线（内侧，带“密”“封”）
+  \draw[densely dotted,line width=1pt] (4.5,9.2) -- (4.5,27.0);
+  \foreach \y/\t in {15.6/密,21.3/封}
+    \node[fill=white,inner sep=1.5pt,font=\zihao{-4}\songti] at (4.32,\y) {\t};
+  % 学生信息（外侧，竖排）
+  \draw[densely dotted,line width=1pt] (3.95,9.2) -- (3.95,27.0);
+  \foreach \yb/\t/\len in {13.9/授课教师/2.8,17.9/姓名/3.0,22.0/学号/3.1,26.6/院系/3.4}
+    \node[rotate=90,anchor=west,fill=white,inner xsep=2pt,font=\zihao{-4}\heiti] at (3.1,\yb)
+      {\t\rule[-1.5pt]{\len cm}{0.5pt}};
+\end{tikzpicture}%
+\vspace*{6.85cm}
+
+
+\noindent{\zihao{5}本卷据 2026 年秋季两份考后回忆稿整合。正文采用题面较完整的 A 卷回忆稿；另一份回忆的不同题设见卷末。题号与分值沿用 A 卷回忆稿，共 70 分。方括号内为整理说明或待核内容。}
+
+\sect{一、单项选择题（每小题 1 分，共 5 分）}
+\begin{enumerate}[label=\arabic*.]
+\item \judge 下列程序段的时间复杂度是：\pending{按最紧的渐近上界选择。}
+\begin{verbatim}
+count = 0;
+for (k = 1; k*k <= n; k++) {
+    for (j = 1; j <= k; j++) count++;
+}
+\end{verbatim}
+\opts{\(O(\log n)\)}{\(O(n^{1/2})\)}{\(O(n)\)}{\(O(n\log n)\)}
+
+\item \judge 已知一棵二叉树的先序序列为 \(a,b,c,d,e\)，中序序列为 \(b,a,d,c,e\)，则其后序遍历序列是：
+\opts{\(b,d,e,c,a\)}{\(b,e,d,c,a\)}{\(d,b,e,c,a\)}{\(b,d,c,e,a\)}
+
+\item \judge 对无向图 \(G\) 进行深度优先遍历时，从主程序出发共调用 DFS 函数 4 次才访问完所有顶点，则 \(G\) 的连通分量个数为：
+\opts{1}{3}{4}{无法确定}
+
+\item \judge 若对一个有向图无法得到包含全部顶点的拓扑序列，则可断定该有向图：
+\opts{是强连通图}{含有回路}{只有一个入度为 0 的顶点}{是 AOV 网}
+
+\item \judge 用希尔排序方法对数据序列进行排序时，若第 1 趟（增量为 \(d\)）排序结果为
+\(20,1,4,10,21,8,9,13,25\)，则该趟排序采用的增量 \(d\) 可能是：
+\opts{3}{4}{5}{6}
+\end{enumerate}
+
+\sect{二、填空题（每空 2 分，共 10 分）}
+\begin{enumerate}[label=\arabic*.,start=6]
+\item 入栈序列为 \(1,2,3,4,5,6\)，其出栈顺序为 \(a_1,a_2,\ldots,a_6\)。若 \(a_2=4\)，则 \(a_3\) 的可能取值个数是 \blank[2cm]。
+\item 在含有 \(n\) 个结点的中序线索二叉树中，线索共有 \blank[2cm] 个。\pending{按用于线索的指针域计数。}
+\item 若一棵平衡二叉树（AVL 树）的高度为 5，则其中最少含有 \blank[2cm] 个结点。（设空树高度为 0。）
+\item 对关键字序列 \(208,431,276,905,312,640,187\) 作基数排序（最低位优先，基数为 10）。第 2 趟分配、收集后得到的关键字序列是
+\par\nopagebreak\noindent\blank[7.2cm]。
+\item 对下图所示的有向带权图，若采用 Dijkstra 算法求从源点 \(a\) 到其他各顶点的最短路径，先确定的两个目标顶点分别是 \(b\) 和 \(c\)。其余目标顶点的确定顺序是 \blank[3.5cm]。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+  vertex/.style={circle,draw,minimum size=7mm,inner sep=0pt},
+  weight/.style={font=\small,fill=white,inner sep=1pt}]
+  \node[vertex] (a) at (0,0) {\(a\)};
+  \node[vertex] (b) at (2.5,1.0) {\(b\)};
+  \node[vertex] (c) at (2.5,-1.0) {\(c\)};
+  \node[vertex] (d) at (5.4,1.0) {\(d\)};
+  \node[vertex] (e) at (5.4,-1.0) {\(e\)};
+  \node[vertex] (f) at (8,0) {\(f\)};
+  \draw[->] (a) -- node[weight,above left] {2} (b);
+  \draw[->] (a) -- node[weight,below left] {9} (c);
+  \draw[->] (b) -- node[weight,left] {2} (c);
+  \draw[->] (b) -- node[weight,above] {3} (d);
+  \draw[->] (c) -- node[weight,below] {6} (e);
+  \draw[->] (d) -- node[weight,left] {4} (e);
+  \draw[->] (d) -- node[weight,above right] {2} (f);
+\end{tikzpicture}
+\end{center}
+\end{enumerate}
+
+\sect{三、简答题（共 25 分）}
+
+\problem{11. 哈夫曼树与编码（5 分）}
+已知字符集 \(\{a,b,c,d,e,f\}\) 中各字符出现的频率依次为 \(5,7,10,12,16,20\)。
+请构造哈夫曼树，写出各字符的哈夫曼编码，并计算带权路径长度 WPL。
+
+\problem{12. 最小生成树与 Kruskal 算法（10 分）}
+某城市新建 \(A,B,C,D,E,F,G\) 七个居民区，拟铺设燃气管道，使任意两区都能直接或间接连通，同时使管道总长度尽可能短。可铺设的路段及长度如下表。
+\begin{center}
+\begin{tabular}{@{}cc@{\hspace{4em}}cc@{}}
+\toprule
+路段 & 长度 & 路段 & 长度 \\
+\midrule
+\(A-B\) & 4 & \(C-F\) & 2 \\
+\(A-C\) & 8 & \(D-E\) & 5 \\
+\(B-C\) & 11 & \(D-G\) & 10 \\
+\(B-D\) & 9 & \(E-F\) & 3 \\
+\(B-E\) & 7 & \(E-G\) & 12 \\
+\(C-E\) & 6 & \(F-G\) & 13 \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\arabic*)]
+\item 简述 Kruskal 算法的基本思想，并说明本题是否适合采用该算法。（2 分）
+\item 按照 Kruskal 算法，依次给出选边过程，直到得到最小生成树。（5 分）
+\item 计算该方案的管道总长度。（2 分）
+\item 该最小生成树是否唯一？（1 分）
+\end{enumerate}
+
+\problem{13. 4 阶 B 树及其应用（10 分）}
+某数据库采用 4 阶 B 树作为索引，每个结点最多有 4 棵子树，非根内部结点至少有 2 棵子树。\pending{约定先插入，结点溢出时提升 4 个关键字中第 2 小的关键字。}从空树开始，依次插入
+\[
+  40,15,70,5,25,55,85,3,10,20,30,45,60,80.
+\]
+\begin{enumerate}[label=(\arabic*)]
+\item 画出插入全部关键字后的 4 阶 B 树。（4 分）
+\item 删除关键字 \(45\)，画出删除后的 B 树，并说明结点下溢的处理方法。（4 分）
+\item 与二叉排序树相比，为什么 B 树更适合作为磁盘索引？（2 分）
+\end{enumerate}
+
+\sect{四、算法设计题（每小题 10 分，共 30 分）}
+各题应给出基本设计思想及数据结构，用 C/C++、Java、Python 或伪代码描述算法，并在关键处加注释。第 15、16 题可直接使用栈和队列操作。
+
+\problem{14. 比较两个多重集合}
+某电商平台的订单系统与仓储系统分别按各自的处理顺序导出同一批订单的商品编号（SKU）流水。由于拆包、合并等原因，同一 SKU 可能出现多次，两份流水的顺序也可能不同。设两份流水分别存放在长度为 \(n\) 的整数数组 \(A\) 和 \(B\) 中。
+
+例如，\(\{1003,1001,1004,1001,1005\}\) 与 \(\{1001,1004,1003,1005,1001\}\) 所含 SKU 及其出现次数相同；而 \(\{1001,1002,1002,1003\}\) 与 \(\{1001,1002,1003,1003\}\) 不相同。
+
+设计一个尽可能高效的算法，判断 \(A\) 和 \(B\) 所含元素的多重集合是否相同，并分析时间复杂度和空间复杂度。
+
+\problem{15. 构建峰值树}
+某电力负荷监测系统用整数数组 \(A[0\ldots n-1]\) 按采集顺序存放 \(n\) 个互不相同的负荷值。为了支持区间 \([l,r]\) 上的最大负荷查询，拟将数组组织成一棵峰值树。每个结点对应一个区间，以区间最大值为根；其左、右子树分别由最大值左侧、右侧部分递归构建。
+
+例如，当 \(A=\{3,2,1,6,0,5\}\) 时，得到下图所示的树。图中「左」「右」分别表示左、右孩子。
+\begin{center}
+\begin{tikzpicture}[vertex/.style={circle,draw,minimum size=6mm,inner sep=0pt},
+  side/.style={font=\zihao{5},inner sep=1pt}]
+  \node[vertex] (six) at (0,0) {6};
+  \node[vertex] (three) at (-1.8,-0.88) {3};
+  \node[vertex] (five) at (1.8,-0.88) {5};
+  \node[vertex] (two) at (-0.95,-1.76) {2};
+  \node[vertex] (zero) at (0.95,-1.76) {0};
+  \node[vertex] (one) at (-0.08,-2.64) {1};
+  \draw (six) -- node[side,above left] {左} (three);
+  \draw (six) -- node[side,above right] {右} (five);
+  \draw (three) -- node[side,above right] {右} (two);
+  \draw (two) -- node[side,above right] {右} (one);
+  \draw (five) -- node[side,above left] {左} (zero);
+\end{tikzpicture}
+\end{center}
+设计该峰值树的构建算法，分别分析最好和最坏情况下的时间、空间复杂度。
+
+\problem{16. 有向无环图重新编号}
+某系统由 \(n\) 个微服务组成，有向边 \(\langle u,v\rangle\) 表示服务 \(u\) 必须先于服务 \(v\) 启动。这些依赖关系构成一个有向无环图 \(G=(V,E)\)。给每个顶点分配一个互不相同的新编号 \(1,\ldots,n\)，使得每条边均由小编号指向大编号，从而使按新编号排列的邻接矩阵为上三角矩阵。
+
+例如，顶点集合为 \(\{1,2,3,4,5,6\}\)，边集合为
+\[
+ \{\langle1,2\rangle,\langle1,4\rangle,\langle2,3\rangle,
+   \langle2,5\rangle,\langle4,5\rangle,\langle3,6\rangle,\langle5,6\rangle\}.
+\]
+依次给顶点 \(1,2,4,3,5,6\) 分配新编号 \(1,2,3,4,5,6\)，即满足要求。
+
+设计一个尽可能高效的算法，并说明时间复杂度和空间复杂度。
+
+\sect{卷末对照（不计分）}
+\begin{itemize}[leftmargin=1.6em,itemsep=4pt]
+\item \textbf{第 1、2 题。} 仓库回忆稿第 1 题记为 \verb|k*2 <= n|，且选择项不同；第 2 题回忆为问哪种后序序列不可能，序列和选项未补全。正文采用 A 卷回忆稿题面。 \pending{原卷措辞待核对。}
+\item \textbf{第 4、5 题。} 仓库回忆稿未收录拓扑序列单选题。它记载的希尔排序序列为 \(5,8,6,9,11,7,13,23,10,15\)，原稿已标为虚构。
+\item \textbf{第 8 至 10 题。} 仓库回忆稿的 AVL 树高度为 4；基数排序用的是标为虚构的另一组数据 \(503,087,512,061,908,170,897,275,653,462\)。Dijkstra 示例图的边和权值也不同，旧稿注明题型相同、数据不同。 \pending{原卷数值待核对。}
+\item \textbf{第 11 至 13 题。} 仓库回忆稿将 Kruskal 排在哈夫曼题之前，边权与频率待补。它的 B 树示例为 \(20,50,30,55,60,68,70,51\)，标为虚构，原稿注明删除键 \(52\) 与序列待核对。仓库回忆稿要求画出每一步的树，A 卷回忆稿要求画出全部插入后和删除后的两棵树。第 13 题的分裂约定由整理者补充，便于与参考答案对照。
+\item \textbf{第 14 题。} 仓库回忆稿举了两个多重集合长度不同的反例。正文按 A 卷回忆稿限定两个数组等长。若允许长度不同，可先比较长度。
+\item \textbf{第 15 题。} 仓库回忆稿的样例以 \(4\) 结尾，A 卷回忆稿以 \(5\) 结尾。正文采用 A 卷回忆稿的数组。按峰值树的定义，\(2\) 是 \(3\) 的右孩子，\(1\) 是 \(2\) 的右孩子，与仓库回忆稿的图一致。
+\end{itemize}
+\end{document}
