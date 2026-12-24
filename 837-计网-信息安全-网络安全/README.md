@@ -2,6 +2,10 @@
 
 本目录收录 2018 至 2026 年的硕士研究生入学考试考生回忆卷。2023 年有两份回忆稿，另收录一份 2018–2022 年合集，带部分答案。
 
+## 复习资料
+
+[网安在线 · 考点分布、三科笔记与计算学部复试资料](./%E7%BD%91%E5%AE%89%E5%9C%A8%E7%BA%BF/README.md)（OrlosZiming 授权转载）
+
 ## 来源
 
 全部 11 份文件均取自 [guoJohnny/-837-](https://github.com/guoJohnny/-837-) 仓库的[哈尔滨工业大学信息安全导论试卷目录](https://github.com/guoJohnny/-837-/tree/dbb41fd7e5c77106ff7bf8390654803cd8d6a5d8/%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E5%AF%BC%E8%AE%BA/%E5%93%88%E5%B0%94%E6%BB%A8%E5%B7%A5%E4%B8%9A%E5%A4%A7%E5%AD%A6%E4%BF%A1%E6%81%AF%E5%AE%89%E5%85%A8%E5%AF%BC%E8%AE%BA%E8%AF%95%E5%8D%B7)，沿用上游文件名和格式。归档对应[提交 `dbb41fd`](https://github.com/guoJohnny/-837-/commit/dbb41fd7e5c77106ff7bf8390654803cd8d6a5d8)。感谢原仓库维护者及参与回忆整理的同学。
