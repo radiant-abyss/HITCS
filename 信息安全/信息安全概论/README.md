@@ -1,5 +1,5 @@
 # 信息安全概论
 
-**补充复习资料** · [信息安全基础复习笔记（39 篇）](../../837-计网-信息安全-网络安全/网安在线/信安基础)（[网安在线](https://github.com/mcxiaoxiao/wangan.online) · OrlosZiming）
-
 可按主题复习信息安全体系、身份认证、访问控制和风险管理。
+
+**补充复习资料** · [信息安全基础复习笔记（39 篇）](../../837-计网-信息安全-网络安全/网安在线/信安基础)（[网安在线](https://github.com/mcxiaoxiao/wangan.online) · OrlosZiming）

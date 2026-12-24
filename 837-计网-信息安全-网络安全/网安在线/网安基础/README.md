@@ -1,6 +1,6 @@
 # 网安基础 · 837 初试
 
-[返回网安在线总目录](../README.md) · [原作者 OrlosZiming](https://github.com/mcxiaoxiao/wangan.online)
+[返回网安在线总目录](../) · [原作者 OrlosZiming](https://github.com/mcxiaoxiao/wangan.online)
 
 - [前言](./0.md)
 - [网络各层协议的缺陷、脆弱性、攻击](./1.md)

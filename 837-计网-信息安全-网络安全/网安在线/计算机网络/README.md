@@ -1,6 +1,6 @@
 # 计算机网络 · 837 初试
 
-[返回网安在线总目录](../README.md) · [原作者 OrlosZiming](https://github.com/mcxiaoxiao/wangan.online)
+[返回网安在线总目录](../) · [原作者 OrlosZiming](https://github.com/mcxiaoxiao/wangan.online)
 
 - [计算机网络部分前言](./0.md)
 - [Ping 分组网间探测 Traceroute 的作用及其原理](./1.md)
@@ -9,15 +9,15 @@
 - [UDP（用户数据报协议）结构](./4.md)
 - [TCP 可靠传输 慢开始 网络超时 拥塞避免 冗余确认 重复确认 快重传 快恢复 的原理机制](./5.md)
 - [TCP 流量控制 接收窗口的原理](./6.md)
-- [TCP 三次握手 四次 Socket 编程 原始套接字](./7.md)
-- [Socket编程 原始套接字 停等 GBN SR 原理](./8.md)
+- [TCP 三次握手与四次挥手](./7.md)
+- [Socket 编程与原始套接字](./8.md)
 - [IP（互联网协议）](./9.md)
 - [ARP（地址解析协议）地址含义 原理](./10.md)
 - [RIP（路由信息协议）距离向量算法 DV 算法 BF 方程](./11.md)
 - [OSPF（开放式最短路径优先）链路状态路由算法 LS 算法](./12.md)
 - [BGP（边界网关协议）路径向量路由算法](./13.md)
 - [P2P (Peer-to-Peer) BitTorrent BT 协议](./14.md)
-- [P2P BitTorrent BT协议 端到端原则](./15.md)
+- [端到端原则](./15.md)
 - [子网划分 CIDR 子网掩码](./16.md)
 - [DNS（域名系统）递归查询/迭代查询](./17.md)
 - [常见服务 中英文对照 端口 层](./18.md)
