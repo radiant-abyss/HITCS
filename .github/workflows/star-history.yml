@@ -1,0 +1,78 @@
+name: Update HITCS Star History
+
+"on":
+  schedule:
+    - cron: "17 16 * * *"  # 北京时间每天 00:17
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/star-history.yml
+      - .github/scripts/hitcs-star-ink.cjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hitcs-star-history
+  cancel-in-progress: false
+
+jobs:
+  chart:
+    if: github.repository == 'radiant-abyss/HITCS' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 获取当前版本的绘图脚本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/contents/.github/scripts/hitcs-star-ink.cjs?ref=$GITHUB_SHA" \
+            -H 'Accept: application/vnd.github.raw+json' > hitcs-star-ink.cjs
+      - name: 按交接日期分色并生成两行图例
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --proto-redir '=https' --fail --silent --show-error --location \
+            --max-time 45 --retry 2 --max-filesize 1500000 \
+            'https://api.star-history.com/svg?repos=radiant-abyss/HITCS&type=Date' -o original.svg
+          node hitcs-star-ink.cjs original.svg hitcs-star-history.svg
+          test -s hitcs-star-history.svg
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          root = ET.parse("hitcs-star-history.svg").getroot()
+          lines = [e for e in root.iter() if e.get("class") == "xkcd-chart-xyline"]
+          assert len(lines) == 2 and lines[0].get("d") == lines[1].get("d")
+          assert lines[1].get("stroke") == "#005375"
+          labels = [e.text for e in root.iter() if e.tag.endswith("}text")]
+          assert labels.count("hitlittlezheng/hitcs") == labels.count("radiant-abyss/hitcs") == 1
+          PY
+
+      - name: 只向 star-history 分支发布 SVG
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh auth setup-git --hostname github.com --force
+          git init --quiet --initial-branch=star-history publish
+          cd publish
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          existing=$(git ls-remote --heads origin refs/heads/star-history)
+          if [[ -n "$existing" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/star-history
+            git switch --detach FETCH_HEAD
+          fi
+          test ! -L hitcs-star-history.svg
+          cp ../hitcs-star-history.svg hitcs-star-history.svg
+          git add -- hitcs-star-history.svg
+          if git diff --cached --quiet; then
+            echo "图表没有变化。"
+            exit 0
+          fi
+          git commit -m "Refresh HITCS Star History"
+          git push origin HEAD:refs/heads/star-history
