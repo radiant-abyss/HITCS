@@ -91,4 +91,4 @@
 
 ## ⭐ 关注 | Star History
 
-![Star History Chart](https://api.star-history.com/svg?repos=HITLittleZheng/HITCS&type=Date)
+[![Star History Chart](https://raw.githubusercontent.com/radiant-abyss/HITCS/star-history/hitcs-star-history.svg)](https://www.star-history.com/#radiant-abyss/HITCS&Date)
