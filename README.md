@@ -87,6 +87,11 @@
 
 📋 资料仅供参考，课程内容及重点可能发生变化，请以老师上课实际讲授为准。
 
+## 🔗 友情链接 | Friends
+
+感谢各兄弟院校及开源社区为课程资料共享所做的努力。
+
+- [**HITSZ 课程攻略共享计划（HOA）**](https://hoa.moe/) · 哈尔滨工业大学（深圳）课程攻略、学习经验与课程资料共享平台。[GitHub](https://github.com/HITSZ-OpenAuto)
 
 
 ## ⭐ 关注 | Star History
