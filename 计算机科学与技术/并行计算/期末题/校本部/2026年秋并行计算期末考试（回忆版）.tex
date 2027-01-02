@@ -1,0 +1,245 @@
+\documentclass[zihao=-4,a4paper,fontset=windows]{ctexart}
+% ---------- 版心：左侧留出密封线位置 ----------
+\usepackage[a4paper,left=4.85cm,right=0.95cm,top=2.3cm,bottom=2.4cm,headsep=0.4cm,footskip=0.9cm]{geometry}
+\usepackage{amsmath,amssymb}
+% ---------- 字体：Times New Roman + 宋体/黑体 + Consolas，与 HIT 试卷一致 ----------
+\setmainfont{Times New Roman}
+\setmonofont[Scale=0.90]{Consolas}
+\usepackage{newtxmath}
+\usepackage{bm}
+\setCJKmainfont[AutoFakeBold=2.5]{SimSun}
+\setCJKsansfont{SimHei}
+\newCJKfontfamily\stliti{STLiti}
+\linespread{1.08}\selectfont
+
+\usepackage{enumitem}
+\usepackage{booktabs,array,multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage{xcolor}
+\usepackage{needspace}
+\usepackage{listings}
+
+% ---------- 代码块样式（纯黑白/灰度打印友好，适配试卷填空） ----------
+\lstset{
+  language=C,
+  basicstyle=\fontsize{9.2pt}{12.2pt}\selectfont\ttfamily,
+  keywordstyle=\bfseries,
+  commentstyle=\color{black!65},
+  stringstyle=\ttfamily,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{black!45},
+  framerule=0.4pt,
+  framesep=3.5pt,
+  xleftmargin=1.2em,
+  xrightmargin=0.4em,
+  aboveskip=4pt,
+  belowskip=4pt,
+  breaklines=false,
+  escapeinside={(*@}{@*)}
+}
+
+% ---------- 页眉页脚 ----------
+\newcommand{\coursename}{并行计算}
+\newcommand{\pagefoot}{\zihao{5}\textbf{第\thepage 页（共\pageref{LastPage}页）}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\zihao{-5}\coursename}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.6pt}
+\fancyfoot[R]{\pagefoot}
+\fancyfootoffset[L]{2.35cm}
+\fancypagestyle{firstpage}{%
+  \fancyhf{}\renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0.6pt}\fancyfoot[R]{\pagefoot}\fancyfootoffset[L]{2.35cm}}
+
+% ---------- 常用命令 ----------
+\setlist{itemsep=2pt,topsep=2pt,parsep=0pt}
+\setlist[enumerate,1]{leftmargin=2.2em}
+\newcommand{\blank}[1][2.5cm]{\underline{\hspace{#1}}}
+\newcommand{\codeblank}[2][6.2cm]{\makebox[2.25em][l]{{\rmfamily(#2)}}\rule[-1.5pt]{#1}{0.45pt}}
+\newcommand{\codeblankinline}[2][6.2cm]{{\rmfamily(#2)}\,\rule[-1.5pt]{#1}{0.45pt}}
+\newcommand{\codecmt}[1]{{\zihao{5}\songti\color{black!65}// #1}}
+\newcommand{\pts}[1]{（#1分）}
+\newcommand{\sect}[1]{\par\needspace{5\baselineskip}\medskip\noindent{\zihao{4}\heiti #1}\par\smallskip}
+\newcommand{\pending}[1]{{\zihao{5}［#1］}}
+\newcommand{\recallnote}[1]{\par\nopagebreak\noindent\pending{#1}\par}
+\newcommand{\problem}[1]{\par\addvspace{\medskipamount}\needspace{4\baselineskip}\noindent\textbf{#1}\par\nopagebreak}
+
+\begin{document}
+
+\thispagestyle{firstpage}
+% ===== 卷头：仿哈工大试卷，按页面绝对坐标定位（单位 cm，原点为页面左上角，y 向下） =====
+\noindent\begin{tikzpicture}[remember picture,overlay,x=1cm,y=-1cm,shift={(current page.north west)}]
+  % 主管领导审核签字栏
+  \draw[line width=0.6pt] (3.6,1.6) rectangle (4.8,8.3);
+  \draw[line width=0.6pt] (3.6,4.2) -- (4.8,4.2);
+  \node[align=center,font=\zihao{-4}\songti,inner sep=0pt] at (4.2,2.9)
+    {主管\\[-2pt]领导\\[-2pt]审核\\[-2pt]签字};
+  % 标题
+  \node[font=\zihao{-2}\heiti] at (12.6,1.95) {哈尔滨工业大学 2026 年秋季学期};
+  \node[font=\zihao{2}\heiti] at (12.6,3.35) {并行计算\hspace{0.55em}试题（回忆版）};
+  % 题号 / 得分 / 阅卷人（3 行，12 列：题号 + 一.1~一.8 + 二.1~二.2 + 总分）
+  \def\xs{5.20,6.55,7.77,8.99,10.21,11.43,12.65,13.87,15.09,16.31,17.53,18.75,20.05}
+  \foreach \y in {4.90,5.98,7.06,8.14} \draw[line width=0.5pt] (5.20,\y) -- (20.05,\y);
+  \foreach \x in \xs \draw[line width=0.5pt] (\x,4.90) -- (\x,8.14);
+  \foreach \t/\xa/\xb in {题号/5.20/6.55,
+      一.1/6.55/7.77,一.2/7.77/8.99,一.3/8.99/10.21,一.4/10.21/11.43,
+      一.5/11.43/12.65,一.6/12.65/13.87,一.7/13.87/15.09,一.8/15.09/16.31,
+      二.1/16.31/17.53,二.2/17.53/18.75,总分/18.75/20.05}
+    \node[font=\zihao{-4}\heiti] at ({(\xa+\xb)/2},5.44) {\t};
+  \node[font=\zihao{-4}\heiti] at (5.875,6.52) {得分};
+  \node[font=\zihao{-4}\heiti] at (5.875,7.60) {阅卷人};
+  % 片纸鉴心 诚信不败
+  \node[font=\fontsize{26pt}{30pt}\selectfont\stliti] at (12.4,9.05) {片纸鉴心\hspace{0.6em}诚信不败};
+  \draw[line width=0.6pt] (2.5,9.75) -- (3.3,9.75);
+  \draw[line width=0.6pt] (4.6,9.75) -- (20.05,9.75);
+  % 密封线（内侧，带“密”“封”）
+  \draw[densely dotted,line width=1pt] (4.5,9.2) -- (4.5,27.0);
+  \foreach \y/\t in {15.6/密,21.3/封}
+    \node[fill=white,inner sep=1.5pt,font=\zihao{-4}\songti] at (4.32,\y) {\t};
+  % 学生信息（外侧，竖排）
+  \draw[densely dotted,line width=1pt] (3.95,9.2) -- (3.95,27.0);
+  \foreach \yb/\t/\len in {13.9/授课教师/2.8,17.9/姓名/3.0,22.0/学号/3.1,26.6/院系/3.4}
+    \node[rotate=90,anchor=west,fill=white,inner xsep=2pt,font=\zihao{-4}\heiti] at (3.1,\yb)
+      {\t\rule[-1.5pt]{\len cm}{0.5pt}};
+\end{tikzpicture}%
+\vspace*{6.85cm}
+
+\noindent{\zihao{5}本卷据 2026 年秋季学期考后两份手写回忆版本及讲义圈注交叉核验整理。}
+
+\sect{一、问答题（共 8 题，每题 9 分，共 72 分）}
+\begin{enumerate}[label=\arabic*.,itemsep=3pt]
+\item 列举 4 种国产超级计算机，并分析 ARM 架构在高性能计算中的优势。
+
+\item 给出多核处理器（Multi-Core Processor）的基本概念；比较同构多核处理器与异构多核处理器的技术异同，并各举一例。
+
+\item 给出并行算法设计的主要分类与方法步骤，并简述 PCAM 设计方法。
+
+\item 简述进程与线程的关系及多线程的优点；说明 POSIX Pthread 中 \texttt{pthread\_join} 函数的功能。
+
+\item 简述 MPI 中通信器（Communicator）的概念、原理及用途。
+
+\item 请采用 OpenMP 规约操作补全下列多线程求 \(\pi\) 程序，依次填入包含 OpenMP 头文件的编译预处理指令、将线程数设为 \texttt{NUM\_THREADS} 的函数调用以及并行化 \texttt{for} 循环的完整指令（共 3 空）。
+\begin{lstlisting}
+(*@\codeblank[6.8cm]{1}@*)
+static long num_steps = 100000;
+double step;
+#define NUM_THREADS 2
+
+int main(void) {
+    int i;
+    double x, pi, sum = 0.0;
+    step = 1.0 / (double) num_steps;
+    (*@\codeblank[6.8cm]{2}@*)
+    (*@\codeblank[9.2cm]{3}@*)
+    for (i = 1; i <= num_steps; i++) {
+        x = (i - 0.5) * step;
+        sum = sum + 4.0 / (1.0 + x * x);
+    }
+    pi = step * sum;
+    return 0;
+}
+\end{lstlisting}
+
+\clearpage
+\item 请补全下列基于 CUDA 计算两个整型向量 Hadamard 积（对应元素相乘）的并行程序，其中向量长度满足 \(1 \le |A| \le 32768\)（共 15 空）。
+\begin{lstlisting}
+#include <stdio.h>
+#include <stdlib.h>
+(*@\codeblank[6.8cm]{1}@*)
+
+__global__ void hadamard(int *dev_x, int *dev_y, int *dev_z, int n) {
+    int i = (*@\codeblankinline[7.2cm]{2}@*);
+    (*@\codeblank[5.8cm]{3}@*) {
+        (*@\codeblank[7.2cm]{4}@*)
+    }
+}
+
+int main(int argc, char *argv[]) {
+    int *host_x, *host_y, *host_z;
+    int N = atoi(argv[1]);
+    int bytes = N * sizeof(int);
+    host_x = (int *)malloc(bytes);
+    host_y = (int *)malloc(bytes);
+    host_z = (int *)malloc(bytes);
+
+    for (int i = 0; i < N; i++) {
+        host_x[i] = i;
+        host_y[i] = i << 1;
+    }
+
+    int *dev_x, *dev_y, *dev_z;
+    (*@\codeblank[7.6cm]{5}@*)
+    (*@\codeblank[7.6cm]{6}@*)
+    (*@\codeblank[7.6cm]{7}@*)
+
+    (*@\codeblank[7.6cm]{8}@*)  (*@\codecmt{从主机复制 x}@*)
+    (*@\codeblank[7.6cm]{9}@*)  (*@\codecmt{从主机复制 y}@*)
+
+    dim3 dimBlock(128);
+    (*@\codeblank[7.6cm]{10}@*)  (*@\codecmt{设置 dimGrid}@*)
+    (*@\codeblank[7.6cm]{11}@*)  (*@\codecmt{启动 kernel}@*)
+    (*@\codeblank[7.6cm]{12}@*)  (*@\codecmt{取回结果}@*)
+
+    free(host_x);
+    free(host_y);
+    free(host_z);
+    (*@\codeblank[7.6cm]{13}@*)
+    (*@\codeblank[7.6cm]{14}@*)
+    (*@\codeblank[7.6cm]{15}@*)
+    return 0;
+}
+\end{lstlisting}
+
+\clearpage
+\item 请补全下列基于 MPI 聚合通信计算 \(\pi\) 值的并行程序（共 7 空）。
+\begin{lstlisting}
+#include <stdio.h>
+#include <mpi.h>
+
+int main(int argc, char *argv[]) {
+    int n, myid, numprocs, i;
+    double mypi, pi, h, sum, x;
+
+    MPI_Init(&argc, &argv);
+    (*@\codeblank[8.8cm]{1}@*)
+    (*@\codeblank[8.8cm]{2}@*)
+
+    if (myid == 0) scanf("%d", &n);
+    (*@\codeblank[8.8cm]{3}@*)
+
+    (*@\codeblank[8.8cm]{4}@*)
+    sum = 0.0;
+    for ( (*@\codeblankinline[7.6cm]{5}@*) ) {
+        x = h * ((double)i - 0.5);
+        sum += 4.0 / (1.0 + x * x);
+    }
+    (*@\codeblank[8.8cm]{6}@*)
+    (*@\codeblank[8.8cm]{7}@*)
+
+    if (myid == 0) printf("pi=%.16f\n", pi);
+    MPI_Finalize();
+    return 0;
+}
+\end{lstlisting}
+\end{enumerate}
+
+\sect{二、计算题（共 2 题，每题 14 分，共 28 分）}
+
+\problem{1. Amdahl 定律性能分析}
+某并行程序在多处理器系统上运行，记串行部分所占比例为 \(f\)，处理器数量为 \(p\)，加速比为 \(S(p)\)。
+\begin{enumerate}[label=(\arabic*)]
+\item 若 \(f = 4\%\)，求该程序在 \(p = 6\) 个处理器上的加速比 \(S(6)\)，以及理论上可达到的最大加速比 \(S_{\max}\)。
+\item 若 \(f = 5\%\)，为使加速比达到 \(S(p) = 10\)，需要多少个处理器？此时系统的并行效率 \(E\) 是多少？
+\end{enumerate}
+
+\problem{2. 单向环网矩阵-向量乘法运行时间分析}
+设在由 \(n\) 个处理器构成的单向环网上计算 \(n \times n\) 矩阵 \(A\) 与 \(n \times 1\) 向量 \(x\) 的乘积 \(y = Ax\)。采用按行一维带状划分，每个处理器存储矩阵 \(A\) 的 \(1\) 行以及向量 \(x\) 的 \(1\) 个对应元素。已知每次乘加运算耗时为 \(1\)，请结合算法执行过程，推导该并行算法的运行时间 \(T_p\)。
+
+\end{document}
